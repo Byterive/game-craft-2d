@@ -1,0 +1,36 @@
+---
+title: game-craft-2d privacy policy
+summary: What game-craft-2d reads, writes and sends, how long data is kept, and how to contact us.
+keywords: [game-craft-2d, privacy, data, policy]
+status: confirmed
+updated: 2026-12-24
+---
+
+# game-craft-2d privacy
+
+This page says what game-craft-2d does with your data. It applies to game-craft-2d version 0.1 and later, until a newer version of this file replaces it. Date: 2026-12-24.
+
+## What it reads
+The skills tell Claude to read your Unity version from `ProjectSettings/ProjectVersion.txt`, the module list in `gamekit.json`, and the project files your task needs.
+
+## What it writes and where
+`gamekit.json` in your project holds the list of modules you turned on. The skills tell Claude to ask before creating it or adding a module. For art tasks, the skills also tell Claude to keep the style and palette in one file in your project, and to record the licence of each asset set, and the model if the art was generated. Other changes to your project are the ones you ask Claude to make.
+
+## What it sends and to whom
+The game-craft-2d skills are Markdown only, with no scripts and no hooks, and there is no server. game-craft-2d sends nothing to us. Some notes tell Claude to check current Unity or Google Play documentation, so Claude may look up public pages with its own web tools.
+
+## How long data is kept
+`gamekit.json` and any other file Claude writes in your project stay there until you delete them. game-craft-2d keeps nothing outside your project.
+
+## Who it is for
+We do not design game-craft-2d for people under 18, and we do not knowingly collect data from them.
+
+## Other software
+game-craft-2d runs inside Claude Code. Claude Code and the other tools it works with handle your data under their own terms. This page covers only game-craft-2d.
+
+## Contact
+Use the contact details on [byterive.com](https://byterive.com).
+
+Unity, Android and Google Play are trademarks of their owners; this project is not affiliated with them.
+
+*Independent project by Byterive. Not affiliated with or endorsed by Anthropic.* · [byterive.com](https://byterive.com)

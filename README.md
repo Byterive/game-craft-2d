@@ -1,0 +1,76 @@
+# game-craft-2d
+
+2D game development notes for Unity that Claude loads when they fit the task.
+
+Version 0.1.0 · early · MIT · Works with Claude Code
+
+## What it does
+
+game-craft-2d gives Claude short checklists for common 2D game work in Unity, such as touch input, save files or screen shake. Claude picks the matching skill from what you ask, so there is no setup step.
+
+The skills are Markdown only: no scripts, no hooks, nothing to install besides the plugin.
+
+## Install
+
+```
+/plugin marketplace add Byterive/kit
+```
+
+Then, in a terminal, in the game's folder:
+
+```
+claude plugin install game-craft-2d@byterive-kit --scope project
+```
+
+Do not install it together with [unity-game-kit](https://github.com/Byterive/unity-game-kit). That plugin already contains these skills, so they would appear twice. Choose unity-game-kit if you also want its Android build, checks and local art pipeline on Windows.
+
+## Try it
+
+Ask in plain words:
+
+1. "Add hit-stop and a small camera shake when the player lands a hit."
+2. "Design the save system for this game, with a backup if the file is corrupt."
+3. "Review the match-3 board code for allocations and unseeded randomness."
+
+You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
+
+## The skills
+
+| skill | what it covers |
+|---|---|
+| `2d-code-hygiene` | C# gameplay habits, ScriptableObject data, seeded random numbers, no per-frame allocations |
+| `2d-game-feel` | feedback on events, hit-stop, camera shake and easing, with reduce-motion settings |
+| `2d-ui-touch-mobile` | touch UI, safe areas, touch target sizes and input |
+| `2d-performance-android` | profiling on a device and Android release rules |
+| `2d-save-systems` | versioned saves, migrations, atomic writes and backups |
+| `2d-art-pipeline` | checks before and during sprite, icon and tile import |
+| `2d-level-pacing-prototype` | difficulty pacing, quick prototypes and scope |
+| `2d-pack-index` | loads the optional modules your game turned on |
+
+## Optional modules
+
+List the ones you want in `gamekit.json` at the root of your repository:
+
+```json
+{ "modules": ["2d-camera", "genre-puzzle"] }
+```
+
+- **Systems:** `2d-camera`, `2d-audio`, `2d-shaders`, `2d-physics-tuning`, `2d-ai-pathing`, `2d-procedural`
+- **Genres, one per game:** `genre-puzzle`, `genre-platformer`, `genre-tower-defense`, `genre-roguelike`, `genre-card`
+
+If the file is missing, Claude suggests modules and asks before creating it.
+
+## Limits
+
+- The notes are written for Unity and C#. They guide Claude; they do not build, test or sign your game, and they do not generate art.
+- Timings and sizes are starting points. Test them on a real device.
+- The Google Play target API figure is dated 2026-11-04, and the 16 KB and 64-bit lines were checked 2026-12-09. Check the current rules before you release.
+- Privacy: see [PRIVACY.md](PRIVACY.md).
+
+## Licence
+
+License: MIT. Copyright (c) 2026 Junaid Iqbal (Byterive).
+
+Unity, Android and Google Play are trademarks of their owners; this project is not affiliated with them.
+
+*Independent project by Byterive. Not affiliated with or endorsed by Anthropic.* · [byterive.com](https://byterive.com)

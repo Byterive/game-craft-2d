@@ -1,0 +1,15 @@
+{
+  "name": "game-craft-2d",
+  "displayName": "Game Craft 2D",
+  "version": "0.1.0",
+  "description": "2D game development notes for Unity that Claude loads when they fit the task: code habits, game feel, touch UI, saves, Android performance, art import and level pacing, plus optional modules for camera, audio, shaders, physics, pathfinding, procedural generation and five genres.",
+  "author": {
+    "name": "Byterive",
+    "url": "https://byterive.com"
+  },
+  "homepage": "https://byterive.com",
+  "privacyPolicyUrl": "https://github.com/Byterive/game-craft-2d/blob/main/PRIVACY.md",
+  "repository": "https://github.com/Byterive/game-craft-2d",
+  "license": "MIT",
+  "keywords": ["2d", "gamedev", "unity", "mobile", "game-design"]
+}

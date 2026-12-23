@@ -1,0 +1,6 @@
+.claude/
+.kickoff/
+.env
+.env.*
+.DS_Store
+Thumbs.db
