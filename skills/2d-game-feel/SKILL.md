@@ -1,5 +1,5 @@
 ---
-name: 2d-game-feel
+name: "2d-game-feel"
 description: "Use when adding juice to a 2D game: feedback stacking, hit-stop, camera shake, easing, squash and stretch, with reduce-motion options."
 ---
 

@@ -1,11 +1,11 @@
 ---
-name: 2d-ui-touch-mobile
+name: "2d-ui-touch-mobile"
 description: "Use when building touch UI and input for a 2D Unity mobile game: uGUI scaling, safe areas, touch targets, Input System, buffering, rebinding."
 ---
 
 # 2D UI, touch and input (Unity)
 
-Check Unity version and installed packages first. Verify numbers against current docs.
+Check the Unity version and the packages in the project first. Verify numbers against current docs.
 
 ## UI (uGUI)
 - Canvas Scaler: Scale With Screen Size, portrait reference (e.g. 1080x1920), Match ~0.5 (1.0 for height-critical HUDs). Anchor everything.

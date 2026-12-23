@@ -1,5 +1,5 @@
 ---
-name: 2d-level-pacing-prototype
+name: "2d-level-pacing-prototype"
 description: Use when designing level or difficulty progression, validating fun with a prototype, or scoping a jam/MVP build.
 ---
 

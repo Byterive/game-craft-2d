@@ -1,5 +1,5 @@
 ---
-name: 2d-code-hygiene
+name: "2d-code-hygiene"
 description: "Use when writing or reviewing C# gameplay code in a 2D Unity game: MonoBehaviour habits, ScriptableObject data, seeded RNG, allocation-free updates."
 ---
 

@@ -2,27 +2,19 @@
 
 2D game development notes for Unity that Claude loads when they fit the task.
 
-Version 0.1.0 · early · MIT · Works with Claude Code
+Version 0.1.1 · early · MIT · Works with Claude Code
 
 ## What it does
 
 game-craft-2d gives Claude short checklists for common 2D game work in Unity, such as touch input, save files or screen shake. Claude picks the matching skill from what you ask, so there is no setup step.
 
-The skills are Markdown only: no scripts, no hooks, nothing to install besides the plugin.
+The skills are Markdown only: no scripts and no hooks.
 
-## Install
+## Get it
 
-```
-/plugin marketplace add Byterive/kit
-```
+The commands to add game-craft-2d to one game's folder are on the [Byterive kit page](https://github.com/Byterive/kit).
 
-Then, in a terminal, in the game's folder:
-
-```
-claude plugin install game-craft-2d@byterive-kit --scope project
-```
-
-Do not install it together with [unity-game-kit](https://github.com/Byterive/unity-game-kit). That plugin already contains these skills, so they would appear twice. Choose unity-game-kit if you also want its Android build, checks and local art pipeline on Windows.
+Do not use it together with [unity-game-kit](https://github.com/Byterive/unity-game-kit). That plugin already contains these skills, so they would appear twice. Choose unity-game-kit if you also want its Android build, checks and local art pipeline on Windows.
 
 ## Try it
 

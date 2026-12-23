@@ -1,5 +1,5 @@
 ---
-name: 2d-pack-index
+name: "2d-pack-index"
 description: Use at the start of any 2D Unity game task to see which optional 2D modules (camera, audio, shaders, physics, AI pathing, procedural, one genre) this game has turned on, and load only those.
 ---
 

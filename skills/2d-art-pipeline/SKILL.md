@@ -1,5 +1,5 @@
 ---
-name: 2d-art-pipeline
+name: "2d-art-pipeline"
 description: Use when planning, validating or importing 2D game art (sprites, icons, UI, tiles) into Unity.
 ---
 

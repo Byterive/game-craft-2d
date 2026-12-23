@@ -1,5 +1,5 @@
 ---
-name: 2d-performance-android
+name: "2d-performance-android"
 description: Use when profiling or optimizing a 2D Unity game, or preparing an Android release build (IL2CPP, ARM64, AAB, keystore).
 ---
 
