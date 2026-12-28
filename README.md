@@ -8,7 +8,7 @@ Version 0.1.2 · early · MIT · Works with Claude Code
 
 game-craft-2d gives Claude short checklists for common 2D game work in Unity, such as touch input, save files or screen shake. Claude picks the matching skill from what you ask, so there is no setup step.
 
-The skills are Markdown only: no scripts and no hooks.
+The skills are Markdown only, with no hooks. The `tests` folder holds checks for maintainers (see CONTRIBUTING.md); Claude does not run them for you.
 
 ## Get it
 

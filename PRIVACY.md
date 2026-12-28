@@ -17,7 +17,7 @@ The skills tell Claude to read your Unity version from `ProjectSettings/ProjectV
 `gamekit.json` in your project holds the list of modules you turned on. The skills tell Claude to ask before creating it or adding a module. For art tasks, the skills also tell Claude to keep the style and palette in one file in your project, and to record the licence of each asset set, and the model if the art was generated. Other changes to your project are the ones you ask Claude to make.
 
 ## What it sends and to whom
-The game-craft-2d skills are Markdown only, with no scripts and no hooks, and there is no server. game-craft-2d sends nothing to us. Some notes tell Claude to check current Unity or Google Play documentation, so Claude may look up public pages with its own web tools.
+The game-craft-2d skills are Markdown only, with no hooks, and there is no server. The `tests` folder holds checks for maintainers that read only this plugin's own files. game-craft-2d sends nothing to us. Some notes tell Claude to check current Unity or Google Play documentation, so Claude may look up public pages with its own web tools.
 
 ## How long data is kept
 `gamekit.json` and any other file Claude writes in your project stay there until you delete them. game-craft-2d keeps nothing outside your project.
