@@ -76,7 +76,9 @@ class DirectoryCheckTest(unittest.TestCase):
 
     def test_bad_file_names_block(self):
         make_plugin(self.tmp, extra={"docs/con.md": "x", "docs/Notes.md": "a", "docs/notes.md": "b"})
-        self.assertGreaterEqual(rules(self.run_check(), "block").count("file name"), 2)
+        # Windows and macOS keep one file for names that differ only by case, so only the reserved name is left there.
+        both = {"Notes.md", "notes.md"} <= set(os.listdir(os.path.join(self.tmp, "docs")))
+        self.assertGreaterEqual(rules(self.run_check(), "block").count("file name"), 2 if both else 1)
 
     def test_gitattributes_filter_blocks(self):
         make_plugin(self.tmp, extra={".gitattributes": "*.png filter=lfs diff=lfs\n# export-ignore in a comment is fine\n"})
