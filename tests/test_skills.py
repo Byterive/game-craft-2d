@@ -18,6 +18,16 @@ def read(*parts):
         return fh.read()
 
 
+class ReleaseTest(unittest.TestCase):
+    def test_readme_shows_the_manifest_version(self):
+        import json
+        version = json.loads(read(".claude-plugin", "plugin.json"))["version"]
+        self.assertIn("Version %s " % version, read("README.md"))
+
+    def test_readme_links_the_runbook(self):
+        self.assertIn("docs/live-tests.md", read("README.md"))
+
+
 class SkillListTest(unittest.TestCase):
     def skill_names(self):
         return sorted(n for n in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, n)))

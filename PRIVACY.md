@@ -3,12 +3,12 @@ title: game-craft-2d privacy policy
 summary: What game-craft-2d reads, writes and sends, how long data is kept, and how to contact us.
 keywords: [game-craft-2d, privacy, data, policy]
 status: confirmed
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 # game-craft-2d privacy
 
-This page says what game-craft-2d does with your data. It applies to game-craft-2d version 0.1 and later, until a newer version of this file replaces it. Date: 2026-12-24.
+This page says what game-craft-2d does with your data. It applies to game-craft-2d version 0.2 and later, until a newer version of this file replaces it. Date: 2026-12-28.
 
 ## What it reads
 The skills tell Claude to read your Unity version from `ProjectSettings/ProjectVersion.txt`, the module list in `gamekit.json`, and the project files your task needs.
@@ -26,7 +26,7 @@ game-craft-2d has no hooks and no server. Its scripts in the `scripts` folder us
 We do not design game-craft-2d for people under 18, and we do not knowingly collect data from them.
 
 ## Other software
-game-craft-2d runs inside Claude Code. Claude Code and the other tools it works with handle your data under their own terms. This page covers only game-craft-2d.
+game-craft-2d runs inside Claude Code, claude.ai or Cowork. Those apps, and the other tools they work with, handle your data under their own terms. This page covers only game-craft-2d.
 
 ## Contact
 Use the contact details on [byterive.com](https://byterive.com).
