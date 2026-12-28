@@ -15,6 +15,6 @@ This skill is a checklist for art from any source. It does not generate art. Kee
 - Icons: view at the smallest in-game size; the silhouette must still read.
 - Check each PNG before import, with no install needed:
   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/sprite_check.py <file.png> --frames 6 --pixel-art` (or `--grid 4x2`, `--cell 32x32`, `--tile` for tilesets, `--ppu 16`).
-  It reports a sheet that can't be cut evenly (exit 2), and baked backgrounds, clipped or empty frames, a character that drifts between frames, soft edges or too many colours in pixel art, and tile seams (exit 1). It also prints suggested Unity import settings, including a custom pivot at the average feet position. Read the findings to the person in one line each; fix the art rather than the numbers.
+  It reports a sheet that can't be cut evenly (exit 2), and baked backgrounds, clipped or empty frames, a character that drifts between frames, soft edges or too many colours in pixel art, and tile seams (exit 1). It also prints suggested Unity import settings, including a custom pivot at the average centre and the lowest feet position. Read the findings to the person in one line each; fix the art rather than the numbers.
 - Unity import: Sprite Mode and Pixels Per Unit consistent; Sprite Atlas per screen; per-platform compression; Read/Write off.
 - Keep sources (PSD, generation recipes) outside Assets; commit only final imports; do not commit huge generated batches.

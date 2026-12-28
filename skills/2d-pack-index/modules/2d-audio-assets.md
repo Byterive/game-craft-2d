@@ -6,11 +6,11 @@ Pairs with `2d-audio`, which covers playing sound in Unity. This module covers m
 
 - Start from a preset (`pickupCoin`, `laserShoot`, `explosion`, `powerUp`, `hitHurt`, `jump`, `blipSelect`), then adjust in the sfxr.me editor and keep the exported parameter JSON next to the sound, so it can be remade.
 - To make WAVs from the parameters in Node, ask before installing and pin the version: `npm install jsfxr@1.4.1`, then `sfxr.toWave(sound)`.
-- Log each file with `--source generated --model jsfxr` and the parameter file as `--workflow`.
+- jsfxr is a synthesizer, not an AI model, so log each file with `--source handmade --author <name> --note "jsfxr"` and the parameter file as `--workflow`. Logged as generated, it would show up in the AI disclosure drafts.
 
 ## Music: ACE-Step 1.5 (MIT code and weights)
 
-- Its model card says the output can be used commercially. The turbo model with INT8 runs in under 4 GB; 12 GB leaves room for longer pieces.
+- Its model card says the output can be used commercially. The card also says it runs in under 4 GB of VRAM; 12 GB leaves room for longer pieces.
 - For game loops, ask for instrumental music in one key and tempo, a little longer than the loop, then cut the loop on a bar line in an editor and check it with `--loop` below.
 - Don't use MusicGen, AudioGen or MAGNeT for a sold game: their weights are CC BY-NC. Stable Audio Open is capped at USD 1M revenue.
 

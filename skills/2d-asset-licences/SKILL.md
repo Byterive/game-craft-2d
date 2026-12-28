@@ -11,12 +11,12 @@ This skill helps pick models whose code and weights allow the use the person pla
 2. Look up each model before recommending it:
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/licences.py lookup <name or file> --use commercial`
    (use `python` on Windows). It prints green, amber or red with the weights licence, the terms, the source page and the date checked. Exit code 0 is green, 1 amber or unknown, 2 red.
-3. For a ComfyUI workflow, scan every model it loads (checkpoint, diffusion model, text encoders, VAE, LoRAs, upscalers, background removers):
+3. For a ComfyUI workflow, scan the models it loads (checkpoint, diffusion model, text encoders, VAE, LoRAs, upscalers, background removers). Custom loader nodes can be missed, so compare the list with the workflow:
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/scan_workflow.py <workflow.json> --use commercial`
    It reads both the editor's saved workflow and the API format, prints a Markdown table, and exits 0 green, 1 amber, 2 red. Add `--out report.md` to save it; an existing report needs `--replace`, and the workflow itself is never overwritten.
 4. Recommend green models first. The full table is in `references/models.md` next to this file.
 5. For amber, say the condition in one line (revenue cap, licence not stated, file name shared by two licences) and what would settle it.
-6. For red, say plainly that the weights don't allow selling the result, and offer the green model for the same job.
+6. For red, say plainly that the weights licence limits commercial use and that its terms on outputs need reading before a sale, and offer the green model for the same job.
 
 ## Traps to check every time
 

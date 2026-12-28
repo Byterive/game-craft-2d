@@ -20,7 +20,7 @@ There are no hooks and no server. The scripts listed below run only when a skill
 
 The commands to add game-craft-2d to one game's folder are on the [Byterive kit page](https://github.com/Byterive/kit).
 
-Do not use it together with [unity-game-kit](https://github.com/Byterive/unity-game-kit). That plugin already contains these skills, so they would appear twice. Choose unity-game-kit if you also want its Android build, checks and local art pipeline on Windows.
+Do not use it together with [unity-game-kit](https://github.com/Byterive/unity-game-kit). That plugin already contains the 2D notes, so they would appear twice. It does not have the asset licence, ledger and disclosure skills or the asset-making modules. Choose unity-game-kit if you want the notes with its Android build, checks and local art pipeline on Windows.
 
 ## Try it
 
@@ -47,7 +47,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-art-pipeline` | checks before and during sprite, icon and tile import |
 | `2d-level-pacing-prototype` | difficulty pacing, quick prototypes and scope |
 | `2d-asset-licences` | picks AI models whose code and weights allow your use, and flags the traps |
-| `2d-asset-ledger` | logs where each asset came from and checks every licence before a release |
+| `2d-asset-ledger` | logs where each asset came from and checks the ledger before a release |
 | `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and a credits file from the ledger |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
@@ -58,13 +58,13 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | script | what it reads | what it writes |
 |---|---|---|
 | `scripts/licences.py` | the licence table that ships with this plugin | nothing; prints the licence of a model |
-| `scripts/scan_workflow.py` | the ComfyUI workflow files you name, and the licence table | a report file only if you pass `--out`; it never replaces a workflow |
+| `scripts/scan_workflow.py` | the ComfyUI workflow files you name, and the licence table | a report file only if you pass `--out`; it never replaces a workflow it is scanning |
 | `scripts/asset_ledger.py` | the asset files or folders you name, the ledger CSV and the licence table | `asset-ledger.csv` (or the `--ledger` file), only for `add` |
 | `scripts/sprite_check.py` | the PNG files you name | nothing; prints findings and suggested Unity import settings |
 | `scripts/disclosure.py` | the ledger CSV and the licence table | `CREDITS.md`, `steam-ai-disclosure.md` and `itch-ai-disclosure.md` in the folder you name; it won't replace them without `--replace` |
 | `scripts/wav_check.py` | the WAV files you name | nothing; prints levels, clipping, silence and loop clicks |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
-| `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically and never through links |
+| `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link |
 
 ## Optional modules
 
@@ -84,7 +84,7 @@ If the file is missing, Claude suggests modules and asks before creating it.
 
 - The notes are written for Unity and C#. They guide Claude; they do not build, test or sign your game.
 - game-craft-2d doesn't generate art itself. The `2d-comfyui-local` module runs recipes on your own ComfyUI.
-- The licence table says what each licence says, read from its source on the date shown. It is not legal advice, and licences change.
+- The licence table gives each licence as stated on the linked page on the date shown. For 24 of the 41 entries that page is a third-party summary, so check the model card before you ship. It is not legal advice, and licences change.
 - The Steam and itch.io texts are drafts. You fill in the marked gaps and submit the forms yourself.
 - Timings and sizes are starting points. Test them on a real device.
 - The Google Play target API figure is dated 2026-11-04, and the 16 KB and 64-bit lines were checked 2026-12-09. Check the current rules before you release.

@@ -1,6 +1,6 @@
 # Model and tool licences
 
-Generated from models.json by `scripts/licences.py table`. Licence table for models and tools used to make 2D game assets. Not legal advice. Each entry was read from its source page on the checked date; licences change, so check the source before you ship.
+Generated from models.json by `scripts/licences.py table`. Licence table for models and tools used to make 2D game assets. Not legal advice. Each entry gives what the linked page said on the checked date. For 24 of the 41 that page is a third-party summary, not the model card. Licences change, so check the model card before you ship.
 
 | Status | Model | Kind | Code licence | Weights licence | Terms | Checked |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,11 +15,11 @@ Generated from models.json by `scripts/licences.py table`. Licence table for mod
 | green | [Stable Diffusion XL base 1.0](https://localaimaster.com/blog/local-image-model-licenses-commercial-use) | image | CreativeML Open RAIL++-M | CreativeML Open RAIL++-M | Commercial use allowed with use-based limits that must be passed on to anyone you give the model to. Check each LoRA separately. | 2026-12-28 |
 | green | [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) | image | Apache-2.0 | Apache-2.0 | 6B; the card says it fits 16 GB, so quantise for 12 GB. | 2026-12-28 |
 | green | [LDtk](https://github.com/deepnight/ldtk) | level-tool | MIT | No model | Level editor with JSON levels. | 2026-12-28 |
-| green | [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) | music | MIT | MIT | The card says generated music can be used commercially. Under 4 GB VRAM with the turbo model and INT8. | 2026-12-28 |
+| green | [ACE-Step 1.5](https://huggingface.co/ACE-Step/Ace-Step1.5) | music | MIT | MIT | The card says generated music can be used commercially. The card says it runs in under 4 GB of VRAM. | 2026-12-28 |
 | green | [YuE](https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026) | music | Apache-2.0 | Apache-2.0 | Songs with vocals; often needs 24 GB or more. | 2026-12-28 |
 | green | [jsfxr](https://github.com/chr15m/jsfxr) | sfx-tool | Unlicense | No model | Generates retro sound effects from parameters; no GPU. | 2026-12-28 |
 | green | [T5-XXL and CLIP-L text encoders (FLUX)](https://huggingface.co/comfyanonymous/flux_text_encoders) | text-encoder | Apache-2.0 | Apache-2.0 (comfyanonymous/flux_text_encoders) | The repository that ComfyUI points to is Apache-2.0. | 2026-12-28 |
-| green | [UMT5-XXL text encoder (Wan)](https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026) | text-encoder | Apache-2.0 | Apache-2.0 | Ships with Wan under the same licence. | 2026-12-28 |
+| green | [UMT5-XXL text encoder (Wan)](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) | text-encoder | Apache-2.0 | Apache-2.0 | Ships with Wan under the same licence. | 2026-12-29 |
 | green | [Wan 2.1 and 2.2](https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026) | video | Apache-2.0 | Apache-2.0 | The 1.3B and 5B sizes suit 12 GB for animation frames. | 2026-12-28 |
 | green | [Chatterbox](https://huggingface.co/ResembleAI/chatterbox) | voice | MIT | MIT | Every file carries an inaudible PerTh watermark. Clone only voices you have consent for. | 2026-12-28 |
 | green | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) | voice | Apache-2.0 (hexgrad/kokoro) | Apache-2.0 | 82M, 8 languages, 54 voices in v1.0; runs on CPU. | 2026-12-28 |

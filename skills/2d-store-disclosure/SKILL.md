@@ -1,6 +1,6 @@
 ---
 name: "2d-store-disclosure"
-description: "Use when preparing a game or asset pack for Steam or itch.io and the person needs the AI content disclosure, a credits file, or a check that every asset's licence allows release."
+description: "Use when preparing a game or asset pack for Steam or itch.io and the person needs the AI content disclosure, a credits file, or a check of the licences recorded in the ledger."
 ---
 
 # Store disclosure and credits
@@ -9,7 +9,7 @@ Steam asks every game to describe content made with AI tools, and shows the answ
 
 1. Run the ledger check first and settle what it finds:
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/asset_ledger.py check Assets --use commercial`
-   Red assets can't ship in a sold game, and placeholders are release blockers. Say so before drafting.
+   For red assets, the model's licence terms on outputs need reading before a sale, or remake them with a green model. Placeholders are release blockers. Say so before drafting.
 2. Draft the files:
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/disclosure.py --out-dir store --title "<game name>"`
    It writes `CREDITS.md`, `steam-ai-disclosure.md` and `itch-ai-disclosure.md` in the folder you name, refuses to replace files that already exist unless `--replace` is given, and never touches the ledger. Exit code 1 means it wrote the drafts but the ledger still has problems; it prints each one.
