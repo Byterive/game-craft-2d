@@ -47,6 +47,8 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | script | what it reads | what it writes |
 |---|---|---|
 | `scripts/licences.py` | the licence table that ships with this plugin | nothing; prints the licence of a model |
+| `scripts/scan_workflow.py` | the ComfyUI workflow files you name, and the licence table | a report file only if you pass `--out`; it never replaces a workflow |
+| `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically and never through links |
 
 ## Optional modules
 
