@@ -39,6 +39,14 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-level-pacing-prototype` | difficulty pacing, quick prototypes and scope |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
+## Scripts
+
+Claude runs these only when a skill tells it to, or when you ask. They use the Python standard library, read only the files named here, write nothing unless the line says so, and send nothing over the network.
+
+| script | what it reads | what it writes |
+|---|---|---|
+| `scripts/licences.py` | the licence table that ships with this plugin | nothing; prints the licence of a model |
+
 ## Optional modules
 
 List the ones you want in `gamekit.json` at the root of your repository:

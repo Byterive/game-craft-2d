@@ -1,0 +1,661 @@
+{
+  "about": "Licence table for models and tools used to make 2D game assets. Not legal advice. Each entry was read from its source page on the checked date; licences change, so check the source before you ship.",
+  "statuses": {
+    "green": "Code and weights allow commercial use.",
+    "amber": "Allowed with a cap or condition, or not checked at source.",
+    "red": "Weights do not allow commercial use."
+  },
+  "models": [
+    {
+      "id": "flux1-schnell",
+      "name": "FLUX.1 [schnell]",
+      "kind": "image",
+      "code_licence": "Apache-2.0 (reference code)",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Model card allows personal, scientific and commercial use.",
+      "match": [
+        "flux1schnell",
+        "fluxschnell"
+      ],
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "flux1-dev",
+      "name": "FLUX.1 [dev] family (dev, Kontext dev, Fill dev, Canny dev, Depth dev)",
+      "kind": "image",
+      "code_licence": "Apache-2.0 (reference code)",
+      "weights_licence": "FLUX.1 [dev] Non-Commercial License",
+      "commercial": "no",
+      "status": "red",
+      "terms": "Commercial use of the model needs a licence from Black Forest Labs. LoRAs trained on it inherit these terms.",
+      "match": [
+        "flux1dev",
+        "fluxdev",
+        "flux1kontextdev",
+        "kontextdev",
+        "flux1filldev",
+        "flux1cannydev",
+        "flux1depthdev"
+      ],
+      "source": "https://localaimaster.com/blog/local-image-model-licenses-commercial-use",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "flux2-dev",
+      "name": "FLUX.2 [dev]",
+      "kind": "image",
+      "code_licence": "See model card",
+      "weights_licence": "FLUX Non-Commercial License",
+      "commercial": "no",
+      "status": "red",
+      "terms": "Same restriction as FLUX.1 [dev].",
+      "match": [
+        "flux2dev"
+      ],
+      "source": "https://localaimaster.com/blog/local-image-model-licenses-commercial-use",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "flux2-klein-4b",
+      "name": "FLUX.2 [klein] 4B",
+      "kind": "image",
+      "code_licence": "See model card",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Only the 4B size is listed as Apache-2.0; check other sizes separately.",
+      "match": [
+        "flux2klein4b"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "z-image-turbo",
+      "name": "Z-Image-Turbo",
+      "kind": "image",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "6B; the card says it fits 16 GB, so quantise for 12 GB.",
+      "match": [
+        "zimageturbo"
+      ],
+      "source": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "qwen-image",
+      "name": "Qwen-Image",
+      "kind": "image",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "20B; strong text rendering.",
+      "match": [
+        "qwenimage"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen-Image",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "qwen-image-edit",
+      "name": "Qwen-Image-Edit",
+      "kind": "edit",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Image editing model.",
+      "match": [
+        "qwenimageedit"
+      ],
+      "source": "https://localaimaster.com/blog/local-image-model-licenses-commercial-use",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "chroma1-hd",
+      "name": "Chroma1-HD",
+      "kind": "image",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Built on the FLUX schnell architecture, avoiding the dev licence.",
+      "match": [
+        "chroma1hd",
+        "chromahd"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "hidream-i1",
+      "name": "HiDream-I1",
+      "kind": "image",
+      "code_licence": "MIT",
+      "weights_licence": "MIT",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Loads a Llama 3.1 text encoder, which has its own licence.",
+      "match": [
+        "hidreami1",
+        "hidream"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sdxl-base",
+      "name": "Stable Diffusion XL base 1.0",
+      "kind": "image",
+      "code_licence": "CreativeML Open RAIL++-M",
+      "weights_licence": "CreativeML Open RAIL++-M",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Commercial use allowed with use-based limits that must be passed on to anyone you give the model to. Check each LoRA separately.",
+      "match": [
+        "sdxlbase",
+        "sdxl10base",
+        "sdxlrefiner"
+      ],
+      "source": "https://localaimaster.com/blog/local-image-model-licenses-commercial-use",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sdxl-turbo",
+      "name": "SDXL-Turbo",
+      "kind": "image",
+      "code_licence": "See model card",
+      "weights_licence": "Stability AI Community License",
+      "commercial": "capped",
+      "status": "amber",
+      "terms": "Commercial use only under USD 1M total annual revenue.",
+      "match": [
+        "sdxlturbo"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "sd3",
+      "name": "Stable Diffusion 3 and 3.5",
+      "kind": "image",
+      "code_licence": "See model card",
+      "weights_licence": "Stability AI Community License",
+      "commercial": "capped",
+      "status": "amber",
+      "terms": "Commercial use only under USD 1M total annual revenue; above that an Enterprise licence is needed.",
+      "match": [
+        "sd35",
+        "sd3medium",
+        "sd3large",
+        "stablediffusion35",
+        "sd3"
+      ],
+      "source": "https://localaimaster.com/blog/local-image-model-licenses-commercial-use",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "stable-cascade",
+      "name": "Stable Cascade",
+      "kind": "image",
+      "code_licence": "See model card",
+      "weights_licence": "Stability non-commercial licence",
+      "commercial": "no",
+      "status": "red",
+      "terms": "Non-commercial.",
+      "match": [
+        "stablecascade"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "rmbg",
+      "name": "BRIA RMBG-1.4 and RMBG-2.0",
+      "kind": "cutout",
+      "code_licence": "See model card",
+      "weights_licence": "CC BY-NC 4.0 or BRIA licence",
+      "commercial": "no",
+      "status": "red",
+      "terms": "Self-hosted commercial use needs a paid agreement with BRIA. Use BiRefNet instead.",
+      "match": [
+        "rmbg",
+        "briarmbg"
+      ],
+      "source": "https://github.com/danielgatis/rembg",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "birefnet",
+      "name": "BiRefNet",
+      "kind": "cutout",
+      "code_licence": "MIT",
+      "weights_licence": "MIT",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Use through rembg (MIT) with the birefnet models.",
+      "match": [
+        "birefnet"
+      ],
+      "source": "https://huggingface.co/ZhengPeng7/BiRefNet",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "u2net",
+      "name": "U2-Net and IS-Net (rembg defaults)",
+      "kind": "cutout",
+      "code_licence": "See source repos",
+      "weights_licence": "Not stated on the rembg page",
+      "commercial": "check",
+      "status": "amber",
+      "terms": "Check xuebinqin/U-2-Net and xuebinqin/DIS before commercial use.",
+      "match": [
+        "u2net",
+        "isnetgeneral",
+        "isnetanime"
+      ],
+      "source": "https://github.com/danielgatis/rembg",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "real-esrgan",
+      "name": "Real-ESRGAN",
+      "kind": "upscale",
+      "code_licence": "BSD-3-Clause",
+      "weights_licence": "Not stated on the project page",
+      "commercial": "check",
+      "status": "amber",
+      "terms": "Code is BSD-3-Clause; the release weights state no licence on the page.",
+      "match": [
+        "realesrgan"
+      ],
+      "source": "https://github.com/xinntao/Real-ESRGAN",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ace-step-1.5",
+      "name": "ACE-Step 1.5",
+      "kind": "music",
+      "code_licence": "MIT",
+      "weights_licence": "MIT",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "The card says generated music can be used commercially. Under 4 GB VRAM with the turbo model and INT8.",
+      "match": [
+        "acestep15",
+        "acestepv15"
+      ],
+      "source": "https://huggingface.co/ACE-Step/Ace-Step1.5",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ace-step",
+      "name": "ACE-Step (versions before 1.5)",
+      "kind": "music",
+      "code_licence": "See repo",
+      "weights_licence": "Not checked",
+      "commercial": "check",
+      "status": "amber",
+      "terms": "Only version 1.5 was checked.",
+      "match": [
+        "acestep"
+      ],
+      "source": "https://github.com/ace-step/ACE-Step-1.5",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "yue",
+      "name": "YuE",
+      "kind": "music",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Songs with vocals; often needs 24 GB or more.",
+      "match": [
+        "yue"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "diffrhythm",
+      "name": "DiffRhythm",
+      "kind": "music",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0 song model; Stability AI Community License decoder",
+      "commercial": "capped",
+      "status": "amber",
+      "terms": "The decoder limits commercial use to under USD 1M annual revenue.",
+      "match": [
+        "diffrhythm"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "stable-audio-open",
+      "name": "Stable Audio Open and Open Small",
+      "kind": "music",
+      "code_licence": "See model card",
+      "weights_licence": "Stability AI Community License",
+      "commercial": "capped",
+      "status": "amber",
+      "terms": "Commercial use only under USD 1M annual revenue.",
+      "match": [
+        "stableaudioopen"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "musicgen",
+      "name": "MusicGen, AudioGen and MAGNeT (AudioCraft)",
+      "kind": "music",
+      "code_licence": "MIT",
+      "weights_licence": "CC BY-NC 4.0",
+      "commercial": "no",
+      "status": "red",
+      "terms": "The code is MIT but the weights you run are non-commercial.",
+      "match": [
+        "musicgen",
+        "audiogen",
+        "audiocraft",
+        "magnetmedium",
+        "magnetsmall"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro-82M",
+      "kind": "voice",
+      "code_licence": "Apache-2.0 (hexgrad/kokoro)",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "82M, 8 languages, 54 voices in v1.0; runs on CPU.",
+      "match": [
+        "kokoro"
+      ],
+      "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox",
+      "kind": "voice",
+      "code_licence": "MIT",
+      "weights_licence": "MIT",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Every file carries an inaudible PerTh watermark. Clone only voices you have consent for.",
+      "match": [
+        "chatterbox"
+      ],
+      "source": "https://huggingface.co/ResembleAI/chatterbox",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "f5-tts",
+      "name": "F5-TTS",
+      "kind": "voice",
+      "code_licence": "See repo",
+      "weights_licence": "CC BY-NC 4.0",
+      "commercial": "no",
+      "status": "red",
+      "terms": "Non-commercial weights.",
+      "match": [
+        "f5tts"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "fish-speech",
+      "name": "Fish Speech and OpenAudio S1-mini",
+      "kind": "voice",
+      "code_licence": "See repo",
+      "weights_licence": "CC BY-NC-SA 4.0",
+      "commercial": "no",
+      "status": "red",
+      "terms": "Non-commercial weights.",
+      "match": [
+        "fishspeech",
+        "openaudios1"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "spark-tts",
+      "name": "Spark-TTS",
+      "kind": "voice",
+      "code_licence": "See repo",
+      "weights_licence": "CC BY-NC-SA 4.0",
+      "commercial": "no",
+      "status": "red",
+      "terms": "Non-commercial weights.",
+      "match": [
+        "sparktts"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "xtts",
+      "name": "Coqui XTTS-v2",
+      "kind": "voice",
+      "code_licence": "See repo",
+      "weights_licence": "Coqui Public Model License",
+      "commercial": "no",
+      "status": "red",
+      "terms": "Non-commercial.",
+      "match": [
+        "xttsv2",
+        "xtts"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "wan",
+      "name": "Wan 2.1 and 2.2",
+      "kind": "video",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "The 1.3B and 5B sizes suit 12 GB for animation frames.",
+      "match": [
+        "wan21",
+        "wan22"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "umt5",
+      "name": "UMT5-XXL text encoder (Wan)",
+      "kind": "text-encoder",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Ships with Wan under the same licence.",
+      "match": [
+        "umt5xxl",
+        "umt5"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ltx-2",
+      "name": "LTX-2",
+      "kind": "video",
+      "code_licence": "See model card",
+      "weights_licence": "LTX-2 Community License",
+      "commercial": "capped",
+      "status": "amber",
+      "terms": "Commercial use only under USD 10M annual revenue.",
+      "match": [
+        "ltx2",
+        "ltxv2"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ltxv",
+      "name": "LTX-Video (before LTX-2)",
+      "kind": "video",
+      "code_licence": "See model card",
+      "weights_licence": "Not checked",
+      "commercial": "check",
+      "status": "amber",
+      "terms": "Only LTX-2 was checked.",
+      "match": [
+        "ltxv",
+        "ltxvideo"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "hunyuan",
+      "name": "Hunyuan image and video",
+      "kind": "video",
+      "code_licence": "See model card",
+      "weights_licence": "Tencent Hunyuan Community License",
+      "commercial": "capped",
+      "status": "amber",
+      "terms": "Excludes the EU, UK and South Korea for the video model; read the terms.",
+      "match": [
+        "hunyuan"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "flux-text-encoders",
+      "name": "T5-XXL and CLIP-L text encoders (FLUX)",
+      "kind": "text-encoder",
+      "code_licence": "Apache-2.0",
+      "weights_licence": "Apache-2.0 (comfyanonymous/flux_text_encoders)",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "The repository that ComfyUI points to is Apache-2.0.",
+      "match": [
+        "t5xxl",
+        "clipl"
+      ],
+      "source": "https://huggingface.co/comfyanonymous/flux_text_encoders",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "flux-vae",
+      "name": "FLUX VAE (ae.safetensors)",
+      "kind": "vae",
+      "code_licence": "Apache-2.0 (reference code)",
+      "weights_licence": "Apache-2.0 in the schnell repository; dev terms in the dev repository",
+      "commercial": "check",
+      "status": "amber",
+      "terms": "The same file name ships in both repositories. Download it from FLUX.1 [schnell].",
+      "match": [],
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "checked": "2026-12-28",
+      "exact": [
+        "ae.safetensors",
+        "ae.sft"
+      ]
+    },
+    {
+      "id": "llama-encoder",
+      "name": "Llama 3.x text encoders",
+      "kind": "text-encoder",
+      "code_licence": "Llama licence",
+      "weights_licence": "Llama Community License",
+      "commercial": "check",
+      "status": "amber",
+      "terms": "Commercial use with conditions; read the Llama licence.",
+      "match": [
+        "llama31",
+        "llama32",
+        "llama3"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "qwen-encoders",
+      "name": "Qwen2.5-VL and Qwen3 text encoders",
+      "kind": "text-encoder",
+      "code_licence": "See model card",
+      "weights_licence": "Not checked",
+      "commercial": "check",
+      "status": "amber",
+      "terms": "Check the exact size: some Qwen sizes use a research licence.",
+      "match": [
+        "qwen25vl",
+        "qwen3"
+      ],
+      "source": "https://money-lab.app/blog/open-source-ai-models-commercial-use-licence-table-2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "jsfxr",
+      "name": "jsfxr",
+      "kind": "sfx-tool",
+      "code_licence": "Unlicense",
+      "weights_licence": "No model",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Generates retro sound effects from parameters; no GPU.",
+      "match": [
+        "jsfxr",
+        "sfxr"
+      ],
+      "source": "https://github.com/chr15m/jsfxr",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ldtk",
+      "name": "LDtk",
+      "kind": "level-tool",
+      "code_licence": "MIT",
+      "weights_licence": "No model",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Level editor with JSON levels.",
+      "match": [
+        "ldtk"
+      ],
+      "source": "https://github.com/deepnight/ldtk",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "pixelorama",
+      "name": "Pixelorama",
+      "kind": "art-tool",
+      "code_licence": "MIT",
+      "weights_licence": "No model",
+      "commercial": "yes",
+      "status": "green",
+      "terms": "Pixel editor with command-line export.",
+      "match": [
+        "pixelorama"
+      ],
+      "source": "https://github.com/Orama-Interactive/Pixelorama",
+      "checked": "2026-12-28"
+    }
+  ]
+}
