@@ -47,6 +47,12 @@ class SkillListTest(unittest.TestCase):
             if f.endswith(".md"):
                 self.assertIn("`%s`" % f[:-3], readme, f)
 
+    def test_each_module_is_listed_in_the_pack_index(self):
+        index = read("skills", "2d-pack-index", "SKILL.md")
+        for f in sorted(os.listdir(MODULES)):
+            if f.endswith(".md"):
+                self.assertIn("`%s`" % f[:-3], index, f)
+
     def test_scripts_named_in_skills_exist(self):
         for name in self.skill_names():
             for root, _, files in os.walk(os.path.join(SKILLS, name)):
