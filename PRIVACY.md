@@ -14,7 +14,7 @@ This page says what game-craft-2d does with your data. It applies to game-craft-
 The skills tell Claude to read your Unity version from `ProjectSettings/ProjectVersion.txt`, the module list in `gamekit.json`, and the project files your task needs.
 
 ## What it writes and where
-`gamekit.json` in your project holds the list of modules you turned on. The skills tell Claude to ask before creating it or adding a module. For art tasks, the skills also tell Claude to keep the style and palette in one file in your project, and to record the licence of each asset set, and the model if the art was generated. Other changes to your project are the ones you ask Claude to make.
+`gamekit.json` in your project holds the list of modules you turned on. The skills tell Claude to ask before creating it or adding a module. For art tasks, the skills also tell Claude to keep the style and palette in one file in your project, and to record each asset in `asset-ledger.csv` in your project: its path and file hash, where it came from, its licence, and for generated assets the model, prompt, seed and workflow. That file stays in your project. Other changes to your project are the ones you ask Claude to make.
 
 ## What it sends and to whom
 game-craft-2d has no hooks and no server. Its scripts in the `scripts` folder use the Python standard library, run only when a skill tells Claude to run them or when you ask, read only the files the README lists for each one, and make no network connections. The `tests` folder holds checks for maintainers that read only this plugin's own files. game-craft-2d sends nothing to us. Some notes tell Claude to check current Unity or Google Play documentation, so Claude may look up public pages with its own web tools.
