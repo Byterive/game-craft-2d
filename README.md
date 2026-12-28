@@ -65,6 +65,7 @@ List the ones you want in `gamekit.json` at the root of your repository:
 ```
 
 - **Systems:** `2d-camera`, `2d-audio`, `2d-shaders`, `2d-physics-tuning`, `2d-ai-pathing`, `2d-procedural`
+- **Asset making:** `2d-comfyui-local` (local ComfyUI recipes that use only permissive models). When you turn it on and ask for art, Claude sends the recipe to the ComfyUI address you give, usually `http://127.0.0.1:8188` on your own machine, and to no other host.
 - **Genres, one per game:** `genre-puzzle`, `genre-platformer`, `genre-tower-defense`, `genre-roguelike`, `genre-card`
 
 If the file is missing, Claude suggests modules and asks before creating it.
