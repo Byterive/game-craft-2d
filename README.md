@@ -4,6 +4,8 @@
 
 Made by [Byterive](https://byterive.com).
 
+NetSuite and integration studio. We connect business systems and share our tools.
+
 Version 0.2.0 · early · MIT · Skills work in Claude Code, claude.ai and Cowork; the scripts need a place where Claude can run Python
 
 ## What it does
@@ -97,6 +99,6 @@ Ask a question or report a problem on the [issues page](https://github.com/Byter
 
 License: MIT. Copyright (c) 2026 Junaid Iqbal (Byterive).
 
-Unity, Android and Google Play are trademarks of their owners; this project is not affiliated with them.
+Unity, Android, Google Play and NetSuite are trademarks of their owners; this project is not affiliated with them.
 
 *Independent project by Byterive. Not affiliated with or endorsed by Anthropic.* · [byterive.com](https://byterive.com)
