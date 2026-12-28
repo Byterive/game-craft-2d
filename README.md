@@ -39,6 +39,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-level-pacing-prototype` | difficulty pacing, quick prototypes and scope |
 | `2d-asset-licences` | picks AI models whose code and weights allow your use, and flags the traps |
 | `2d-asset-ledger` | logs where each asset came from and checks every licence before a release |
+| `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and a credits file from the ledger |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
 ## Scripts
@@ -51,6 +52,7 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/scan_workflow.py` | the ComfyUI workflow files you name, and the licence table | a report file only if you pass `--out`; it never replaces a workflow |
 | `scripts/asset_ledger.py` | the asset files or folders you name, the ledger CSV and the licence table | `asset-ledger.csv` (or the `--ledger` file), only for `add` |
 | `scripts/sprite_check.py` | the PNG files you name | nothing; prints findings and suggested Unity import settings |
+| `scripts/disclosure.py` | the ledger CSV and the licence table | `CREDITS.md`, `steam-ai-disclosure.md` and `itch-ai-disclosure.md` in the folder you name; it won't replace them without `--replace` |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
 | `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically and never through links |
 
