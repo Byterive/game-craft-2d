@@ -2,7 +2,7 @@
 
 2D game development notes for Unity that Claude loads when they fit the task.
 
-Version 0.1.1 · early · MIT · Works with Claude Code
+Version 0.1.2 · early · MIT · Works with Claude Code
 
 ## What it does
 
