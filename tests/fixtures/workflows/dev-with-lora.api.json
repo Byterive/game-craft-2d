@@ -1,0 +1,8 @@
+{
+  "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "flux1-dev-fp8.safetensors", "weight_dtype": "fp8_e4m3fn"}},
+  "2": {"class_type": "DualCLIPLoader", "inputs": {"clip_name1": "t5xxl_fp16.safetensors", "clip_name2": "clip_l.safetensors", "type": "flux"}},
+  "3": {"class_type": "VAELoader", "inputs": {"vae_name": "ae.safetensors"}},
+  "4": {"class_type": "LoraLoader", "inputs": {"lora_name": "pixel-art-style.safetensors", "strength_model": 0.8, "model": ["1", 0], "clip": ["2", 0]}},
+  "5": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "RealESRGAN_x4plus_anime_6B.pth"}},
+  "6": {"class_type": "KSampler", "inputs": {"seed": 7, "steps": 20, "model": ["4", 0]}}
+}

@@ -1,0 +1,13 @@
+{
+  "last_node_id": 7,
+  "nodes": [
+    {"id": 1, "type": "UNETLoader", "widgets_values": ["flux1-schnell-fp8-e4m3fn.safetensors", "fp8_e4m3fn"]},
+    {"id": 2, "type": "DualCLIPLoader", "widgets_values": ["t5xxl_fp8_e4m3fn.safetensors", "clip_l.safetensors", "flux", "default"]},
+    {"id": 3, "type": "VAELoader", "widgets_values": ["flux1-schnell-ae.safetensors"]},
+    {"id": 4, "type": "CLIPTextEncode", "widgets_values": ["a knight sprite, side view, flat colours"]},
+    {"id": 5, "type": "KSampler", "widgets_values": [42, "fixed", 4, 1.0, "euler", "simple", 1.0]},
+    {"id": 6, "type": "VAEDecode", "widgets_values": []},
+    {"id": 7, "type": "SaveImage", "widgets_values": ["knight"]}
+  ],
+  "links": []
+}

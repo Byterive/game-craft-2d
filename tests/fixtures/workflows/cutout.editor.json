@@ -1,0 +1,8 @@
+{
+  "nodes": [
+    {"id": 1, "type": "LoadImage", "widgets_values": ["knight.png", "image"]},
+    {"id": 2, "type": "Image Rembg (Remove Background)", "widgets_values": [true, "birefnet-general", false, false, false, 240, 10, 10, "none"]},
+    {"id": 3, "type": "BRIA_RMBG_ModelLoader", "widgets_values": ["RMBG-2.0"]},
+    {"id": 4, "type": "CheckpointLoaderSimple", "widgets_values": ["my_mystery_mix_v7.safetensors"]}
+  ]
+}
