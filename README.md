@@ -37,6 +37,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-save-systems` | versioned saves, migrations, atomic writes and backups |
 | `2d-art-pipeline` | checks before and during sprite, icon and tile import |
 | `2d-level-pacing-prototype` | difficulty pacing, quick prototypes and scope |
+| `2d-asset-licences` | picks AI models whose code and weights allow your use, and flags the traps |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
 ## Scripts
