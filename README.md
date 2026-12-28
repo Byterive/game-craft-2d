@@ -53,6 +53,7 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/asset_ledger.py` | the asset files or folders you name, the ledger CSV and the licence table | `asset-ledger.csv` (or the `--ledger` file), only for `add` |
 | `scripts/sprite_check.py` | the PNG files you name | nothing; prints findings and suggested Unity import settings |
 | `scripts/disclosure.py` | the ledger CSV and the licence table | `CREDITS.md`, `steam-ai-disclosure.md` and `itch-ai-disclosure.md` in the folder you name; it won't replace them without `--replace` |
+| `scripts/wav_check.py` | the WAV files you name | nothing; prints levels, clipping, silence and loop clicks |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
 | `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically and never through links |
 
@@ -65,7 +66,7 @@ List the ones you want in `gamekit.json` at the root of your repository:
 ```
 
 - **Systems:** `2d-camera`, `2d-audio`, `2d-shaders`, `2d-physics-tuning`, `2d-ai-pathing`, `2d-procedural`
-- **Asset making:** `2d-comfyui-local` (local ComfyUI recipes that use only permissive models). When you turn it on and ask for art, Claude sends the recipe to the ComfyUI address you give, usually `http://127.0.0.1:8188` on your own machine, and to no other host.
+- **Asset making:** `2d-comfyui-local` (local ComfyUI recipes that use only permissive models) and `2d-audio-assets` (sound effects, music loops and voices from permissive tools, with a WAV check). When you turn it on and ask for art, Claude sends the recipe to the ComfyUI address you give, usually `http://127.0.0.1:8188` on your own machine, and to no other host.
 - **Genres, one per game:** `genre-puzzle`, `genre-platformer`, `genre-tower-defense`, `genre-roguelike`, `genre-card`
 
 If the file is missing, Claude suggests modules and asks before creating it.

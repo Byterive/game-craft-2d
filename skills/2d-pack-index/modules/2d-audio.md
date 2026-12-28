@@ -8,3 +8,4 @@
 - Time beats from `AudioSettings.dspTime`, not frame delta.
 - Loop clips must be seamless; test the loop point. Compress for mobile (Vorbis, Load Type by length).
 - Mute on focus loss/phone call; respect a mute setting and save it.
+- To make or check the sound files themselves, see the `2d-audio-assets` module.
