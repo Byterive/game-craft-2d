@@ -2,13 +2,17 @@
 
 2D game development notes for Unity that Claude loads when they fit the task.
 
-Version 0.1.2 · early · MIT · Works with Claude Code
+Made by [Byterive](https://byterive.com).
+
+Version 0.2.0 · early · MIT · Skills work in Claude Code, claude.ai and Cowork; the scripts need a place where Claude can run Python
 
 ## What it does
 
 game-craft-2d gives Claude short checklists for common 2D game work in Unity, such as touch input, save files or screen shake. Claude picks the matching skill from what you ask, so there is no setup step.
 
-The skills are Markdown only, with no hooks. The `tests` folder holds checks for maintainers (see CONTRIBUTING.md); Claude does not run them for you.
+It also keeps your assets clean to ship. Before Claude suggests an AI model for art, music or voice, it checks whether the model's code and weights allow your use. It logs where every asset came from in `asset-ledger.csv`, checks sprites and WAV files before import, and drafts the Steam and itch.io AI disclosure and a credits file from the ledger.
+
+There are no hooks and no server. The scripts listed below run only when a skill tells Claude to run them or when you ask. The `tests` folder holds checks for maintainers (see CONTRIBUTING.md).
 
 ## Get it
 
@@ -23,6 +27,9 @@ Ask in plain words:
 1. "Add hit-stop and a small camera shake when the player lands a hit."
 2. "Design the save system for this game, with a backup if the file is corrupt."
 3. "Review the match-3 board code for allocations and unseeded randomness."
+4. "Can I use this ComfyUI workflow for art in a game I'll sell on Steam?"
+5. "Check the knight sprite sheet before I import it. It has 6 frames."
+6. "Draft the Steam AI disclosure and credits from my asset ledger."
 
 You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 
@@ -73,10 +80,18 @@ If the file is missing, Claude suggests modules and asks before creating it.
 
 ## Limits
 
-- The notes are written for Unity and C#. They guide Claude; they do not build, test or sign your game, and they do not generate art.
+- The notes are written for Unity and C#. They guide Claude; they do not build, test or sign your game.
+- game-craft-2d doesn't generate art itself. The `2d-comfyui-local` module runs recipes on your own ComfyUI.
+- The licence table says what each licence says, read from its source on the date shown. It is not legal advice, and licences change.
+- The Steam and itch.io texts are drafts. You fill in the marked gaps and submit the forms yourself.
 - Timings and sizes are starting points. Test them on a real device.
 - The Google Play target API figure is dated 2026-11-04, and the 16 KB and 64-bit lines were checked 2026-12-09. Check the current rules before you release.
+- Tests use made-up files. The checks that need a real Unity project, ComfyUI and the store forms are in [docs/live-tests.md](docs/live-tests.md).
 - Privacy: see [PRIVACY.md](PRIVACY.md).
+
+## Support
+
+Ask a question or report a problem on the [issues page](https://github.com/Byterive/game-craft-2d/issues). Don't put private data in a public issue.
 
 ## Licence
 
