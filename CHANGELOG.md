@@ -8,6 +8,7 @@
 - A licence table of 41 models and tools, each with its source page and the date it was checked.
 - `2d-art-pipeline` now uses the ledger and the sprite check.
 - `tests/directory_check.py` checks the plugin against the directory rules before each release.
+- README: a "Made by Byterive" line and a Support section.
 
 ## 0.1.2
 

@@ -2,6 +2,8 @@
 
 2D game development notes for Unity that Claude loads when they fit the task.
 
+Made by [Byterive](https://byterive.com).
+
 Version 0.2.0 · early · MIT · Skills work in Claude Code, claude.ai and Cowork; the scripts need a place where Claude can run Python
 
 ## What it does
@@ -86,6 +88,10 @@ If the file is missing, Claude suggests modules and asks before creating it.
 - The Google Play target API figure is dated 2026-11-04, and the 16 KB and 64-bit lines were checked 2026-12-09. Check the current rules before you release.
 - Tests use made-up files. The checks that need a real Unity project, ComfyUI and the store forms are in [docs/live-tests.md](docs/live-tests.md).
 - Privacy: see [PRIVACY.md](PRIVACY.md).
+
+## Support
+
+Ask a question or report a problem on the [issues page](https://github.com/Byterive/game-craft-2d/issues). Don't put private data in a public issue.
 
 ## Licence
 
