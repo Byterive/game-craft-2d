@@ -1,4 +1,4 @@
-# Live tests for game-craft-2d 0.2.0
+# Live tests for game-craft-2d 0.2.1
 
 The unit tests use made-up files. These checks need your own machine, a real Unity project and your ComfyUI. Tick each one and note what you saw; anything that fails becomes a fix PR.
 

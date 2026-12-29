@@ -67,7 +67,7 @@ class LedgerTest(unittest.TestCase):
         self.log_all()
         code, out = self.run_cli("check")
         self.assertEqual(code, 0, out)
-        self.assertIn("Every asset", out)
+        self.assertIn("Every asset checked has a ledger row and nothing was flagged.", out)
 
     def test_meta_files_are_ignored_and_missing_rows_found(self):
         code, out = self.run_cli("check")
@@ -89,7 +89,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(self.rows()[0]["status"], "red")
         code, out = self.run_cli("check", self.p("Assets/Sprites"))
         self.assertEqual(code, 2)
-        self.assertIn("don't allow commercial use", out)
+        self.assertIn("limits commercial use", out)
         code, _ = self.run_cli("check", self.p("Assets/Sprites"), "--use", "personal")
         self.assertEqual(code, 1)
 
@@ -100,6 +100,48 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("no licence recorded", out)
         self.assertIn("replace before release", out)
+
+    def test_licence_text_that_limits_selling(self):
+        self.write("Assets/Sprites/new.png", b"new")
+        for text, status in (("CC BY-NC 4.0", "red"), ("Personal use only", "red"), ("All rights reserved", "amber"), ("CC BY 4.0", "green")):
+            with self.subTest(text):
+                self.run_cli("add", self.p("Assets/Sprites/new.png"), "--source", "free", "--licence", text, "--replace")
+                self.assertEqual({r["path"]: r for r in self.rows()}["Assets/Sprites/new.png"]["status"], status)
+                out = self.run_cli("check", self.p("Assets/Sprites"))[1]
+                self.assertEqual("new.png: licence" in out, status != "green", out)
+        self.run_cli("add", self.p("Assets/Sprites/new.png"), "--source", "bought", "--licence", "Editorial use only", "--replace")
+        self.assertEqual(self.run_cli("check", self.p("Assets/Sprites"))[0], 2)
+        self.assertEqual(self.run_cli("check", self.p("Assets/Sprites"), "--use", "personal")[0], 1)
+
+    def test_a_row_logged_green_by_an_older_version_is_checked_again(self):
+        self.run_cli("add", self.p("Assets/Sprites/tree.png"), "--source", "free", "--licence", "CC0")
+        with open(self.ledger, encoding="utf-8") as fh:
+            text = fh.read()
+        with open(self.ledger, "w", encoding="utf-8", newline="") as fh:
+            fh.write(text.replace("CC0", "CC BY-NC-SA 4.0"))
+        self.assertEqual(self.rows()[0]["status"], "green")
+        self.assertEqual(self.run_cli("check", self.p("Assets/Sprites"))[0], 2)
+
+    def test_licence_typed_for_a_generated_asset(self):
+        for model, licence, status in (("my_mix.safetensors", "CC BY-NC 4.0", "red"), ("flux1-schnell", "Non-commercial", "red"), ("flux1-schnell", "", "green")):
+            with self.subTest(model=model, licence=licence):
+                extra = ["--licence", licence] if licence else []
+                self.run_cli("add", self.p("Assets/Sprites/knight.png"), "--source", "generated", "--model", model, "--replace", *extra)
+                self.assertEqual(self.rows()[0]["status"], status)
+
+    def test_the_finding_on_the_model_is_not_hidden_by_the_licence_text(self):
+        self.run_cli("add", self.p("Assets/Sprites/knight.png"), "--source", "generated", "--model", "my_mix.safetensors", "--licence", "Unknown")
+        out = self.run_cli("check", self.p("Assets/Sprites"))[1]
+        self.assertIn("its limits are unclear", out)
+        self.assertIn("not in the licence table", out)
+
+    def test_more_file_types_are_checked(self):
+        names = ["a.svg", "b.TGA", "c.tif", "d.bmp", "e.exr", "f.psb", "g.aif", "h.mp4", "i.ttc"]
+        for name in names:
+            self.write("Assets/" + name, b"x")
+        out = self.run_cli("check")[1]
+        for name in names:
+            self.assertIn(name + ": no ledger row", out)
 
     def test_unknown_model_is_amber(self):
         self.run_cli("add", self.p("Assets/Sprites/knight.png"), "--source", "generated", "--model", "my_mix.safetensors")

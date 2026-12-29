@@ -5,11 +5,11 @@ description: "Use when preparing a game or asset pack for Steam or itch.io and t
 
 # Store disclosure and credits
 
-Steam asks every game to describe content made with AI tools, and shows the answer on the store page. itch.io asks asset pages to declare generative AI, and unmarked asset pages drop out of its browse listings. Both answers, and the credits, come from the asset ledger kept by the `2d-asset-ledger` skill.
+Steam asks every game to describe content made with AI tools, and shows the answer on the store page. itch.io asks asset pages to declare generative AI, and assets made with it that are not marked can lose their place in its browse listings. Both answers, and the credits, come from the asset ledger kept by the `2d-asset-ledger` skill.
 
 1. Run the ledger check first and settle what it finds:
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/asset_ledger.py check Assets --use commercial`
-   For red assets, the model's licence terms on outputs need reading before a sale, or remake them with a green model. Placeholders are release blockers. Say so before drafting.
+   For red assets, the licence terms need reading before a sale, or replace them or remake them with a green model. Placeholders are release blockers. Say so before drafting.
 2. Draft the files:
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/disclosure.py --out-dir store --title "<game name>"`
    It writes `CREDITS.md`, `steam-ai-disclosure.md` and `itch-ai-disclosure.md` in the folder you name, refuses to replace files that already exist unless `--replace` is given, and never touches the ledger. Exit code 1 means it wrote the drafts but the ledger still has problems; it prints each one.

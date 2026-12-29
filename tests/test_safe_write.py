@@ -67,6 +67,40 @@ class SafeWriteTest(unittest.TestCase):
         with self.assertRaises(safe_write.RefusedWrite):
             safe_write.write_text(self.p("out.json"), "x", inputs=[self.p("in.json")], replace_ok=True)
 
+    def link_folder(self, target, name):
+        """A folder link; on Windows a junction, which needs no special rights."""
+        if os.name == "nt":
+            import subprocess
+            subprocess.run(["cmd", "/c", "mklink", "/J", os.path.normpath(name), os.path.normpath(target)], check=True, capture_output=True)
+        else:
+            os.symlink(target, name, target_is_directory=True)
+
+    def test_linked_folders(self):
+        for name in ("project", "project/real", "outside"):
+            os.mkdir(self.p(name))
+        self.link_folder(self.p("outside"), self.p("project/out"))
+        self.link_folder(self.p("project/real"), self.p("project/in"))
+        self.link_folder(self.p("project"), self.p("alias"))
+        self.link_folder(self.p("project/real"), self.p("outside/tosub"))      # leads into the project, and from there out again
+        self.link_folder(self.p("outside"), self.p("project/real/jout"))
+        old = os.getcwd()
+        self.addCleanup(os.chdir, old)
+        for start in ("project", "alias"):                      # a project that itself sits behind a link works too
+            os.chdir(self.p(start))
+            for target in ("out/a.txt", self.p("project/out/a.txt"), self.p("alias/out/a.txt"), self.p("outside/tosub/jout/a.txt")):
+                with self.subTest(start=start, target=target), self.assertRaises(safe_write.RefusedWrite):
+                    safe_write.write_text(target, "x")
+            safe_write.write_text("in/a.txt", "x", replace_ok=True)
+            safe_write.write_text("out/../dots.txt", "x", replace_ok=True)      # lands in the project, not beside "outside"
+            self.assertTrue(os.path.exists(self.p("project/dots.txt")))
+            self.assertFalse(os.path.exists(self.p("dots.txt")))
+            safe_write.write_text("b.txt", "x", replace_ok=True)
+        safe_write.write_text(self.p("outside/named.txt"), "x")  # a folder outside, named by its own path
+        os.chdir(old)
+        self.assertEqual(sorted(os.listdir(self.p("outside"))), ["named.txt", "tosub"])
+        for name in ("project/real/jout", "outside/tosub", "project/out", "project/in", "alias"):     # remove the links, not what they lead to
+            os.rmdir(self.p(name)) if os.name == "nt" else os.unlink(self.p(name))
+
     def test_refuses_missing_folder_and_folder_target(self):
         with self.assertRaises(safe_write.RefusedWrite):
             safe_write.write_text(self.p("nope/a.txt"), "x")

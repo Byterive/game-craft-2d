@@ -3,7 +3,7 @@
   "statuses": {
     "green": "Code and weights allow commercial use.",
     "amber": "Allowed with a cap or condition, or not checked at source.",
-    "red": "Weights do not allow commercial use."
+    "red": "The weights licence limits commercial use. Read its terms on outputs before a sale."
   },
   "models": [
     {

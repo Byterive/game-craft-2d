@@ -12,7 +12,8 @@ Both ComfyUI formats are read: the editor's saved workflow (with "nodes")
 and the API format (node ids mapped to "class_type" and "inputs").
 
 Exit codes: 0 every model green, 1 something amber or unknown, 2 something
-red, 3 a file could not be read or --out was refused.
+red, 3 a file could not be read or --out was refused. --out never replaces
+a workflow file it recognises, not even with --replace.
 """
 import json
 import os
@@ -121,6 +122,19 @@ def extract(data):
     raise ValueError("not a ComfyUI workflow")
 
 
+def is_workflow(path):
+    """True if path is an existing ComfyUI workflow file, in either format."""
+    try:
+        with open(path, encoding="utf-8-sig") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return False
+    if not isinstance(data, dict):
+        return False
+    api = data["prompt"] if isinstance(data.get("prompt"), dict) else data
+    return isinstance(data.get("nodes"), list) or any(isinstance(n, dict) and "class_type" in n for n in api.values())
+
+
 def scan(paths, use="commercial"):
     rows = []
     for path in paths:
@@ -211,7 +225,10 @@ def main(argv):
         return 3
     text = json.dumps(rows, indent=2, ensure_ascii=False) + "\n" if as_json else to_markdown(rows, use)
     if out:
+        out = os.path.normpath(out)
         try:
+            if is_workflow(out):
+                raise safe_write.RefusedWrite("%s is a ComfyUI workflow; choose another output file" % out)
             safe_write.write_text(out, text, inputs=paths, replace_ok=replace_ok)
         except safe_write.RefusedWrite as exc:
             print("error: %s" % exc, file=sys.stderr)

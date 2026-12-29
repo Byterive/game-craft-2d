@@ -18,14 +18,15 @@ Every asset in the game gets one row in `asset-ledger.csv` at the project root: 
 
 ## Before a build or a release
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/asset_ledger.py check Assets --use commercial` (or `--use personal`). It exits 0 when every asset it looks at has a row and nothing is flagged, 1 when something needs a look, and 2 when an asset was made with a model whose weights don't allow the use. It looks only at png, jpg, jpeg, webp, gif, psd, aseprite, wav, ogg, mp3, flac, ttf and otf files unless you pass your own list with `--ext`. For bought and free assets it checks only that a licence is recorded, not what it allows, so read those licences yourself. Report each finding in one line:
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/asset_ledger.py check Assets --use commercial` (or `--use personal`). It exits 0 when every asset it looks at has a row and nothing is flagged, 1 when something needs a look, and, with `--use commercial`, 2 when the licence text or the model's licence limits commercial use. It looks only at png, jpg, jpeg, webp, gif, bmp, tga, tif, tiff, exr, hdr, svg, psd, psb, aseprite, ase, kra, xcf, wav, ogg, mp3, flac, aif, aiff, m4a, opus, mp4, m4v, mov, webm, ttf, otf and ttc files unless you pass your own list with `--ext`. For bought and free assets it reads only the licence text in the row: words such as non-commercial, CC BY-NC, personal use only or editorial use only are red for commercial use. Licences it knows, such as CC0, MIT, CC BY 4.0 and OFL, and plain permissions such as "commercial use allowed" are green. Any other text is amber, also "all rights reserved" and a store's own licence. It does not open the licence itself, so green means only that the text in the row names a known licence or a permission. Read those licences yourself. Report each finding in one line:
 
 - no ledger row: ask where the file came from, then log it
 - file changed since it was logged: log it again with `--replace` and the new prompt or edit note
 - in the ledger but the file is gone: ask whether to drop the row
 - placeholder: list it as a release blocker
 - no licence recorded, or a capped or unchecked model: say the condition, as the `2d-asset-licences` skill describes
-- red: say plainly that the model's licence limits commercial use and that its terms on outputs need reading before a sale, and offer to remake it with a green model
+- licence text that is unclear or that the check does not know: read the licence with the person. Record the licence's name, and what it allows only if the licence says so; never reword a row just to make it green
+- red: say plainly that the licence limits commercial use and that its terms need reading before a sale (for a model, its terms on outputs), and offer to replace the asset or remake it with a green model
 
 ## Rules
 

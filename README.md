@@ -6,7 +6,7 @@ Made by [Byterive](https://byterive.com).
 
 NetSuite and integration studio. We connect business systems and share our tools.
 
-Version 0.2.0 · early · MIT · Skills work in Claude Code, claude.ai and Cowork; the scripts need a place where Claude can run Python
+Version 0.2.1 · early · MIT · Works with Claude Code; the skills are written for claude.ai and Cowork too, but we have not tested them there; the scripts need a place where Claude can run Python
 
 ## What it does
 
@@ -29,9 +29,9 @@ Ask in plain words:
 1. "Add hit-stop and a small camera shake when the player lands a hit."
 2. "Design the save system for this game, with a backup if the file is corrupt."
 3. "Review the match-3 board code for allocations and unseeded randomness."
-4. "Can I use this ComfyUI workflow for art in a game I'll sell on Steam?"
-5. "Check the knight sprite sheet before I import it. It has 6 frames."
-6. "Draft the Steam AI disclosure and credits from my asset ledger."
+4. "Is this ComfyUI workflow safe to use for art in a game that will be sold on Steam?"
+5. "Check the knight sprite sheet before it is imported. It has 6 frames."
+6. "Draft the Steam AI disclosure and credits from the asset ledger."
 
 You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 
@@ -58,13 +58,13 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | script | what it reads | what it writes |
 |---|---|---|
 | `scripts/licences.py` | the licence table that ships with this plugin | nothing; prints the licence of a model |
-| `scripts/scan_workflow.py` | the ComfyUI workflow files you name, and the licence table | a report file only if you pass `--out`; it never replaces a workflow it is scanning |
+| `scripts/scan_workflow.py` | the ComfyUI workflow files you name, an existing file at `--out`, and the licence table | a report file only if you pass `--out`; it never replaces a workflow file it recognises |
 | `scripts/asset_ledger.py` | the asset files or folders you name, the ledger CSV and the licence table | `asset-ledger.csv` (or the `--ledger` file), only for `add` |
 | `scripts/sprite_check.py` | the PNG files you name | nothing; prints findings and suggested Unity import settings |
 | `scripts/disclosure.py` | the ledger CSV and the licence table | `CREDITS.md`, `steam-ai-disclosure.md` and `itch-ai-disclosure.md` in the folder you name; it won't replace them without `--replace` |
 | `scripts/wav_check.py` | the WAV files you name | nothing; prints levels, clipping, silence and loop clicks |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
-| `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link |
+| `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link or through a linked folder that leads out of the folder it runs in |
 
 ## Optional modules
 
@@ -85,6 +85,7 @@ If the file is missing, Claude suggests modules and asks before creating it.
 - The notes are written for Unity and C#. They guide Claude; they do not build, test or sign your game.
 - game-craft-2d doesn't generate art itself. The `2d-comfyui-local` module runs recipes on your own ComfyUI.
 - The licence table gives each licence as stated on the linked page on the date shown. For 24 of the 41 entries that page is a third-party summary, so check the model card before you ship. It is not legal advice, and licences change.
+- The ledger check reads only the licence text you recorded. Licences it knows and plain permissions pass, words such as non-commercial or personal use only are red for commercial use, and any other text is amber. It does not open the licence itself, so read each licence before you sell.
 - The Steam and itch.io texts are drafts. You fill in the marked gaps and submit the forms yourself.
 - Timings and sizes are starting points. Test them on a real device.
 - The Google Play target API figure is dated 2026-11-04, and the 16 KB and 64-bit lines were checked 2026-12-09. Check the current rules before you release.
@@ -99,6 +100,6 @@ Ask a question or report a problem on the [issues page](https://github.com/Byter
 
 License: MIT. Copyright (c) 2026 Junaid Iqbal (Byterive).
 
-Unity, Android, Google Play and NetSuite are trademarks of their owners; this project is not affiliated with them.
+Unity, Android, Google Play, Steam, itch.io, ComfyUI and NetSuite are trademarks of their owners; this project is not affiliated with them.
 
 *Independent project by Byterive. Not affiliated with or endorsed by Anthropic.* · [byterive.com](https://byterive.com)

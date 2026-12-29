@@ -43,7 +43,7 @@ class DisclosureTest(unittest.TestCase):
         self.add("slime.png", "--source", "generated", "--model", "flux1-schnell-fp8.safetensors")
         self.add("theme.ogg", "--source", "generated", "--model", "ace-step-1.5")
         self.add("hello.wav", "--source", "generated", "--model", "kokoro")
-        self.add("tiles.png", "--source", "bought", "--author", "Pixel Shop", "--licence", "Asset store licence",
+        self.add("tiles.png", "--source", "bought", "--author", "Pixel Shop", "--licence", "Commercial use allowed",
                  "--licence-url", "https://example.com/licence")
         self.add("coin.wav", "--source", "handmade", "--author", "Byterive")
 
@@ -56,7 +56,7 @@ class DisclosureTest(unittest.TestCase):
         self.assertIn("Art: 2 files, made with FLUX.1 [schnell]", credits)
         self.assertIn("Music: 1 file, made with ACE-Step 1.5", credits)
         self.assertIn("Voice: 1 file, made with Kokoro-82M", credits)
-        self.assertIn("`Assets/tiles.png` by Pixel Shop, [Asset store licence](https://example.com/licence)", credits)
+        self.assertIn("`Assets/tiles.png` by Pixel Shop, [Commercial use allowed](https://example.com/licence)", credits)
         self.assertIn("- Byterive: 1 asset", credits)
         steam = self.read("steam-ai-disclosure.md")
         self.assertIn("Art: FLUX.1 [schnell] (2 files)", steam)
@@ -74,12 +74,18 @@ class DisclosureTest(unittest.TestCase):
         self.add("slime.png", "--source", "generated", "--model", "my_mix.safetensors")
         code, out = self.run_cli()
         self.assertEqual(code, 1)
-        self.assertIn("don't allow commercial use", out)
+        self.assertIn("limits commercial use", out)
         self.assertIn("is a placeholder", out)
         self.assertIn("no licence recorded", out)
         self.assertIn("not in the licence table", out)
         self.assertIn("Placeholders to replace before release", self.read("CREDITS.md"))
         self.assertIn("[licence missing]", self.read("CREDITS.md"))
+
+    def test_licence_text_that_limits_selling_is_listed(self):
+        self.add("box.png", "--source", "free", "--author", "A", "--licence", "CC BY-NC 4.0")
+        code, out = self.run_cli()
+        self.assertEqual(code, 1)
+        self.assertIn('box.png has the licence "CC BY-NC 4.0": non-commercial', out)
 
     def test_no_ai_assets(self):
         self.add("coin.wav", "--source", "handmade", "--author", "Byterive")

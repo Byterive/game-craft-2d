@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, "..", "skills", "2d-asset-licences", "references", "models.json")
@@ -113,9 +114,106 @@ def verdict(entry, use="commercial"):
     """Status for a given use. Non-commercial weights are amber for personal use."""
     if entry is None:
         return "amber"
-    if use == "personal" and entry["status"] == "red":
-        return "amber"
-    return entry["status"]
+    return for_use(entry["status"], use)
+
+
+# What a licence typed by a person says about selling. A "no" or "not" before "commercial" in the same clause forbids it.
+_NOT_COMMERCIAL = re.compile(r"\b(?:no|not|never|cannot|without|prohibits?|forbids?)\b"
+                             r"(?:(?!\b(?:attribution|credit|fees?|cost|royalt\w*|restrict\w*|limit\w*|only|non[ -]?commercial)\b)[^.;,]){0,40}?"
+                             r"(?<!non)(?<!non[ -])commercial(?! (?:restrict|limit))"
+                             r"|(?<!non)(?<!non[ -])commercial(?:ly)?(?: use| usage| projects?)?(?: is| are)?(?: ?[:=])? ?(?:not (?:allowed|permitted|included|ok)|prohibited|forbidden|excluded|disallowed|banned|barred|denied|illegal|unauthori[sz]ed|off limits|(?<=[:=] )no\b(?! (?:attribution|credit|restrict|limit))|(?<=[:=])no\b|false)")
+# Both kinds of use named together ("commercial and non-commercial") is a permission, so those words are taken out.
+_OWN = r"(?:non[ -]?commercial|personal|private)(?: use| projects?)?"
+_SOLD = r"(?<!non)(?<!non[ -])commercial(?: use| projects?)?"
+_BOTH_USES = re.compile(r"(?:%s ?(?:and|or|&|/|,|\+) ?(?:for )?%s|%s ?(?:and|or|&|/|,|\+) ?(?:for )?%s)" % (_OWN, _SOLD, _SOLD, _OWN))
+_NO_SALE = (
+    (re.compile(r"non[ -]?commercial|\bnc\b"), "non-commercial"),
+    (re.compile(r"\b(?:cc|by)[ -](?:[a-z]{2}[ -])*nc(?![a-z])|\b(?:cc[ -]?)?by[ -]?nc(?![a-z])"), "non-commercial"),
+    (re.compile(r"\b(?:personal|private|hobby)(?:[ -](?:use|projects?|games?|purposes?))?(?: is)?[ -]only|\bonly (?:for )?(?:personal|private|hobby)"), "personal use only"),
+    (re.compile(r"\beditorial(?:[ -](?:use|purposes?))?[ -]only|\bonly (?:for )?editorial"), "editorial use only"),
+)
+_COMMERCIAL_EXTRA = re.compile(r"commercial (?:use |usage )?(?:license )?(?:is )?(?:requir|need|available|sold|separate)")
+_UNCLEAR = re.compile(r"all rights reserved|^ ?personal ?$|\bpersonal (?:use|licen[cs]e)|\beditorial|\bnon[ -]?profit|\bfan\b"
+                      r"|\b(?:education|educational|academic|research|student|evaluation|trial|demo)\b"
+                      r"|\bunknown|\bunclear|\bnot (?:stated|checked|known|sure)|\btbd\b|\bpermission|\bask\b|\bcontact\b|\?")
+_MAX_TEXT = 2000
+_CC_NC_URL = re.compile(r"creativecommons\.org/licenses/(?:[a-z]+-)*nc\b", re.I)
+
+
+# Green needs the whole text to be understood: licences known to allow a sale, or a plain permission, and nothing else.
+_LICENCES = (
+    r"cc[ -]?0(?:[ -]v?1\.0)?(?: universal)?|cc[ -]zero|creative commons zero(?: v?1\.0)?(?: universal)?|public domain(?: dedication| mark)?",
+    r"(?:cc|creative commons)[ -]by(?:[ -](?:sa|nd))?(?:[ -]v?[1-4]\.[05])?(?: international| unported| generic)?",
+    r"creative commons attribution(?:[ -](?:sharealike|share alike|noderivatives|noderivs))?(?:[ -]v?[1-4]\.[05])?(?: international| unported| generic)?",
+    r"mit|apache(?:[ -]license)?,?(?: version)?[ -]?v?2(?:\.0)?|0bsd|bsd[ -][23](?:[ -]clause)?|isc|zlib|(?:the )?unlicense",
+    r"(?:sil )?(?:open font license|ofl)(?:,? version)?(?:[ -]?v?1\.[01])?|sil ofl",
+    r"(?:gnu )?[al]?gpl[ -]?v?[23](?:\.[01])?(?:[ -]only|[ -]or[ -]later|\+)?|mpl[ -]?2\.0|creativeml open rail\+\+-m",
+)
+_KNOWN = re.compile(r"(?<![a-z0-9])(?:license ?[:=] ?)?(?:(?:licensed |released )?under )?(?:the )?(?:%s)(?: license)?(?![a-z0-9+])" % "|".join(_LICENCES))
+_ALLOWED = r"(?:allowed|permitted|ok|okay)"
+_WORK = r"(?:use|projects?|games?|work|purposes)"
+_FOR_SALE = r"(?:(?:both |either )?(?:%s)|(?:any )?commercial)" % "|".join(
+    "%s ?(?:and|or|&|/) ?%s" % pair for a in (r"personal(?: use)?", r"non-commercial(?: use)?") for pair in ((a, "commercial"), (r"commercial(?: use)?", a)))
+_PERMISSION = re.compile(r"(?<![a-z0-9])(?:commercial (?:use|projects|games)(?: is| are)? ?[:=]? ?(?:%s|yes)"
+                         r"|(?:free|%s)(?: to use)? (?:for|in) %s %s"
+                         r"|(?:can|may) be used (?:commercially|(?:for|in) %s %s)"
+                         r"|free to use commercially)(?![a-z0-9])" % (_ALLOWED, _ALLOWED, _FOR_SALE, _WORK, _FOR_SALE, _WORK))
+_EXTRAS = re.compile(r"(?<![a-z0-9])(?:(?:no|without) (?:attribution|credit)(?: (?:is )?(?:required|needed|necessary))?"
+                     r"|(?:attribution|credit)(?: is)? (?:not )?(?:required|needed|appreciated)|royalty[ -]free|free|and|or)(?![a-z0-9])")
+_NO_LIST = re.compile(r"\b(?:no|without) (?:attribution|credit)\b(?:.*\bor\b|\W*(?:and\b|[&/]))(?!\W*(?:attribution|credit)\b)")
+_EMPTY_BOX = re.compile(r"\[ ?\]|\( ?\)")
+_CC_SALE_URL = re.compile(r"https?://(?:www\.)?creativecommons\.org/(?:licenses/by(?:-sa|-nd)?|publicdomain/(?:zero|mark))/", re.I)
+_CC_NAME = re.compile(r"(?<![a-z0-9])(?:creative commons|cc)(?: license)?(?![a-z0-9])")
+
+
+def _plain(text):
+    """Lower case, one kind of hyphen and space, no invisible characters, licence spelled license."""
+    text = unicodedata.normalize("NFKC", text).lower()
+    text = "".join(c for c in text if unicodedata.category(c) != "Cf")
+    text = re.sub(r"[\u2010-\u2015\u2212]", "-", text).replace("\u2019", "'")
+    text = re.sub(r"[\s_]+", " ", text.replace("can't", "can not").replace("n't", " not"))
+    return re.sub(r"\bnon ?- ?commercial", "non-commercial", text).replace("licence", "license")
+
+
+def _sale_is_clear(text, url):
+    """True if nothing is left of the text once known licences, plain permissions and harmless extras are taken out."""
+    if _NO_LIST.search(text):           # "no attribution or commercial use allowed" forbids both
+        return False
+    if _EMPTY_BOX.search(text):         # "[ ] commercial use allowed" is a box nobody ticked
+        return False
+    text, names = _KNOWN.subn(" | ", text)
+    text, permissions = _PERMISSION.subn(" | ", text)
+    if _CC_SALE_URL.match(url.strip()):
+        text, more = _CC_NAME.subn(" | ", text)
+        names += more
+    return bool(names or permissions) and not re.sub(r"[\s.,;:/&|()\[\]\"'-]", "", _EXTRAS.sub(" | ", text))
+
+
+def text_limits(licence, url=""):
+    """What a licence text says about selling: (status, reason). Red: it names a non-commercial, personal-only or
+    editorial-only limit. Green: all of it is a licence known to allow a sale or a plain permission. Amber: anything
+    else, so a wording that no rule knows is never green. Reads English only, and only the text that was typed."""
+    licence, url = str(licence or ""), str(url or "")
+    text = _plain(licence[:_MAX_TEXT])
+    if _NOT_COMMERCIAL.search(text) or _CC_NC_URL.search(url):
+        return "red", "non-commercial"
+    unclear = _COMMERCIAL_EXTRA.search(text)
+    rest = _BOTH_USES.sub(" ", text)
+    for rx, reason in _NO_SALE:
+        if rx.search(rest):
+            return "red", reason
+    if len(licence) > _MAX_TEXT:
+        return "amber", "the text is too long to check in full"
+    if unclear or _UNCLEAR.search(rest):
+        return "amber", "its limits are unclear"
+    if _sale_is_clear(text, url):
+        return "green", ""
+    return "amber", "this check does not know this wording"
+
+
+def for_use(status, use="commercial"):
+    """A licence that forbids selling is amber, not red, for personal use."""
+    return "amber" if use == "personal" and status == "red" else status
 
 
 def render_markdown(doc):

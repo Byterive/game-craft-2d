@@ -107,6 +107,16 @@ class ScanWorkflowTest(unittest.TestCase):
             before = open(wf).read()
             self.assertEqual(self.quiet([wf, "--out", wf, "--replace"])[0], 3)
             self.assertEqual(open(wf).read(), before)
+            # Another workflow, in any format, is refused too; a JSON report is not a workflow.
+            for name in ("cutout.editor.json", "dev-with-lora.api.json", "wrapped.api.json"):
+                other = os.path.join(tmp, name)
+                shutil.copy(fx(name), other)
+                kept = open(other).read()
+                self.assertEqual(self.quiet([wf, "--out", other, "--replace"])[0], 3)
+                self.assertEqual(open(other).read(), kept)
+            js = os.path.join(tmp, "report.json")
+            self.assertEqual(self.quiet([wf, "--json", "--out", js])[0], 0)
+            self.assertEqual(self.quiet([wf, "--json", "--out", js, "--replace"])[0], 0)
         finally:
             shutil.rmtree(tmp)
 

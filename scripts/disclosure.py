@@ -17,7 +17,8 @@ The drafts hold only facts from the ledger, plus marked gaps for the person
 to fill in. They are drafts to edit, not legal advice.
 
 Exit codes: 0 written, 1 written but the ledger has placeholders, missing
-licences or red models, 3 bad input or a refused write.
+licences, licences that limit commercial use, are unclear or are not known, or
+red models, 3 bad input or a refused write.
 """
 import collections
 import os
@@ -28,8 +29,6 @@ import asset_ledger  # noqa: E402
 import licences  # noqa: E402
 import safe_write  # noqa: E402
 
-IMAGE = ("png", "jpg", "jpeg", "webp", "gif", "psd", "aseprite")
-AUDIO = ("wav", "ogg", "mp3", "flac")
 KIND_LABEL = {"image": "art", "edit": "art", "cutout": "art", "upscale": "art", "video": "animation",
               "music": "music", "voice": "voice", "sfx-tool": "sound effects"}
 ITCH_TYPE = {"art": "graphics", "animation": "graphics", "music": "sound", "voice": "sound",
@@ -40,10 +39,12 @@ def kind_of(row, entry):
     if entry and entry["kind"] in KIND_LABEL:
         return KIND_LABEL[entry["kind"]]
     ext = row["path"].rsplit(".", 1)[-1].lower()
-    if ext in IMAGE:
+    if ext in asset_ledger.IMAGE_EXT:
         return "art"
-    if ext in AUDIO:
+    if ext in asset_ledger.AUDIO_EXT:
         return "sound effects"
+    if ext in asset_ledger.VIDEO_EXT:
+        return "animation"
     return "other"
 
 
@@ -59,6 +60,9 @@ def build(rows, doc, title):
     problems = []
     for row in sorted(rows, key=lambda r: r["path"]):
         src = row["source"]
+        limit, reason = asset_ledger.text_status(row, "commercial", doc)
+        if limit != "green":
+            problems.append("%s has the licence \"%s\": %s; read its terms before a sale" % (row["path"], row["licence"][:80], reason))
         if src == "generated":
             entry, _ = licences.match(doc, row["model"])
             kind = kind_of(row, entry)
@@ -68,7 +72,7 @@ def build(rows, doc, title):
                                            "url": row["licence_url"] or (entry["source"] if entry else ""), "status": licences.verdict(entry)})
             g["count"] += 1
             if g["status"] == "red":
-                problems.append("%s was made with %s, whose weights don't allow commercial use" % (row["path"], name))
+                problems.append("%s was made with %s; %s" % (row["path"], name, asset_ledger.MODEL_LIMIT))
             elif entry is None:
                 problems.append("%s was made with %s, which is not in the licence table" % (row["path"], row["model"]))
         elif src in ("bought", "free"):
@@ -165,12 +169,14 @@ def main(argv):
             print("error: unknown option %s" % a, file=sys.stderr)
             return 3
         i += 1
+    out_dir = os.path.normpath(out_dir)
     try:
         if not os.path.isfile(ledger):
             raise asset_ledger.LedgerError("no ledger at %s; log assets with asset_ledger.py add first" % ledger)
         rows = asset_ledger.read_ledger(ledger)
         doc = licences.load()
         credits, steam, itch, problems = build(rows, doc, title)
+        safe_write.check_folder(out_dir)
         os.makedirs(out_dir, exist_ok=True)
         targets = [("CREDITS.md", credits), ("steam-ai-disclosure.md", steam), ("itch-ai-disclosure.md", itch)]
         for name, _ in targets:

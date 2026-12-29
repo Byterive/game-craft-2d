@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.2.0 (2026-12-28)
+## 0.2.1 (2026-12-29)
+
+- The asset ledger flags licence text that limits selling: words such as non-commercial, CC BY-NC, personal use only or editorial use only are red for commercial use. Only licences it knows, such as CC0, MIT or CC BY 4.0, and plain permissions such as "commercial use allowed" are green. Any other text is amber: read the terms. Rows already in a ledger are checked too, so an existing ledger can show new findings, also for a store's own licence. The check reads only the English text in the row, not the licence itself, so read each licence before you sell.
+- `asset_ledger.py check` looks at more file types, such as SVG, TGA, TIFF, BMP, AIFF and MP4.
+- The scripts refuse to write through a linked folder that leads out of the folder they run in, and `scan_workflow.py --out` never replaces a workflow file it recognises.
+- Clearer wording: a red model's licence limits commercial use, so read its terms on outputs. The itch.io note, the trademark line and the privacy contact are corrected, and the README says that the skills are not tested in claude.ai and Cowork.
+
+## 0.2.0 (2026-12-29)
 
 - New skills: `2d-asset-licences`, `2d-asset-ledger`, `2d-store-disclosure`.
 - New modules: `2d-comfyui-local` (three FLUX.1 schnell recipes) and `2d-audio-assets`.

@@ -15,5 +15,5 @@ python3 -m unittest discover -s tests
 - No command hooks and no local MCP servers. The directory accepts these only from Verified organizations.
 - Scripts live in `scripts/`, use only the Python standard library, and run only when a skill tells Claude to run them. The README names each one with what it reads and writes.
 - Text files stay under 256 KiB, the plugin stays under 512 files, and test images are made at test time instead of being committed.
-- Scripts never overwrite the assets or workflows they read, refuse to write to a file that is itself a link, and write files atomically.
+- Scripts never overwrite the assets or workflows they read, refuse to write to a file that is itself a link or through a linked folder that leads out of the folder they run in, and write files atomically.
 - Raise `version` in `.claude-plugin/plugin.json` with every release.

@@ -16,7 +16,8 @@ Sources: generated (needs --model), bought, free, handmade, placeholder.
 Paths are stored relative to the ledger's folder with forward slashes.
 
 Exit codes: 0 nothing to fix, 1 something to look at (no row, stale hash,
-licence missing or capped), 2 a red licence for the use checked, 3 bad
+licence missing, capped, unclear or not known), 2 a red licence for the use checked:
+its text or its model limits commercial use, 3 bad
 input or a refused write.
 """
 import csv
@@ -34,8 +35,13 @@ import safe_write  # noqa: E402
 COLUMNS = ["path", "sha256", "source", "status", "model", "licence", "licence_url", "author",
            "prompt", "seed", "workflow", "added", "note"]
 SOURCES = ("generated", "bought", "free", "handmade", "placeholder")
-DEFAULT_EXT = ("png", "jpg", "jpeg", "webp", "gif", "psd", "aseprite", "wav", "ogg", "mp3", "flac", "ttf", "otf")
+IMAGE_EXT = ("png", "jpg", "jpeg", "webp", "gif", "bmp", "tga", "tif", "tiff", "exr", "hdr", "svg", "psd", "psb", "aseprite", "ase", "kra", "xcf")
+AUDIO_EXT = ("wav", "ogg", "mp3", "flac", "aif", "aiff", "m4a", "opus")
+VIDEO_EXT = ("mp4", "m4v", "mov", "webm")
+FONT_EXT = ("ttf", "otf", "ttc")
+DEFAULT_EXT = IMAGE_EXT + AUDIO_EXT + VIDEO_EXT + FONT_EXT
 DEFAULT_LEDGER = "asset-ledger.csv"
+MODEL_LIMIT = "its licence limits commercial use, so read its terms on outputs before a sale"
 
 
 class LedgerError(Exception):
@@ -78,6 +84,18 @@ def rel_to(base, path):
     return rel.replace(os.sep, "/")
 
 
+def text_status(row, use, doc):
+    """(status, reason) from the licence text in the row. Text that came from the licence table is judged there."""
+    if row["source"] not in ("bought", "free", "generated") or not row.get("licence"):
+        return "green", ""
+    if row["source"] == "generated":
+        entry, _ = licences.match(doc, row["model"])
+        if entry and row["licence"] == entry["weights_licence"]:
+            return "green", ""
+    status, reason = licences.text_limits(row["licence"], row.get("licence_url"))
+    return licences.for_use(status, use), reason
+
+
 def status_for(row, use, doc):
     """green, amber or red for one ledger row."""
     if row["source"] in ("handmade",):
@@ -86,8 +104,8 @@ def status_for(row, use, doc):
         return "amber"
     if row["source"] == "generated":
         entry, _ = licences.match(doc, row["model"])
-        return licences.verdict(entry, use)
-    return "green" if row.get("licence") else "amber"
+        return max(licences.verdict(entry, use), text_status(row, use, doc)[0], key=licences.EXIT.get)
+    return text_status(row, use, doc)[0] if row.get("licence") else "amber"
 
 
 def cmd_add(opts, doc):
@@ -163,9 +181,14 @@ def cmd_check(opts, doc):
         if sha256(f) != row["sha256"]:
             findings.append({"status": "amber", "path": rel, "problem": "file changed since it was logged; log it again"})
         status = status_for(row, use, doc)
+        text, reason = text_status(row, use, doc)
+        if text != "green":
+            findings.append({"status": text, "path": rel, "problem": "licence \"%s\": %s; read its terms before a sale" % (row["licence"][:80], reason)})
+            if row["source"] != "generated":
+                continue
+            status = licences.verdict(licences.match(doc, row["model"])[0], use)      # the model's own finding is listed too
         if status == "red":
-            findings.append({"status": "red", "path": rel,
-                             "problem": "made with %s, whose weights don't allow %s use" % (row["model"], use)})
+            findings.append({"status": "red", "path": rel, "problem": "made with %s; %s" % (row["model"], MODEL_LIMIT)})
         elif status == "amber":
             if row["source"] == "placeholder":
                 why = "placeholder; replace before release"
@@ -212,6 +235,7 @@ def parse(argv):
         i += 1
     if "ext" in opts:
         opts["ext"] = [e.strip().lstrip(".").lower() for e in opts["ext"].split(",") if e.strip()]
+    opts["ledger"] = os.path.normpath(opts["ledger"])
     if opts.get("use", "commercial") not in ("commercial", "personal"):
         raise LedgerError("--use must be commercial or personal")
     return opts
@@ -234,7 +258,7 @@ def main(argv):
             if opts.get("json"):
                 print(json.dumps(findings, indent=2, ensure_ascii=False))
             elif not findings:
-                print("Every asset has a ledger row with a usable licence.")
+                print("Every asset checked has a ledger row and nothing was flagged.")
             else:
                 for f in findings:
                     print("%-5s %s: %s" % (f["status"], f["path"], f["problem"]))
