@@ -53,7 +53,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-asset-ledger` | logs where each asset came from and checks the ledger before a release |
 | `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and a credits file from the ledger |
 | `2d-store-launch` | Steam and itch.io image sizes and text limits with their sources, page copy from a one-page brief with a text check, a check of capsules, logos and screenshots before upload, and a launch checklist with the AI disclosure from the ledger |
-| `2d-localise` | finds hard-coded UI text in scenes, prefabs and C# and writes it as a Unity Localization CSV with stable keys, and checks translations for broken placeholders, glossary terms, text that won't fit and right-to-left needs; the project's own files are never edited |
+| `2d-localise` | finds hard-coded UI text in scenes, prefabs and C# and writes it as a Unity Localization CSV with stable keys, and checks translations for broken placeholders, glossary terms, text that won't fit, right-to-left needs and letters the fonts can't draw; the project's own files are never edited |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
 ## Scripts
@@ -73,11 +73,12 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/image_info.py` | the header of the images the store scripts name; shared code | nothing |
 | `scripts/store_text.py` | the page copy file you name, and the store size table | nothing; prints short description length, time-based text, links and tag count |
 | `scripts/launch_checklist.py` | the store art folder, page copy file and ledger you name, and the store, launch timeline and licence tables | `store/launch-checklist.md` (or the `--out` file); it won't replace it without `--replace` |
-| `scripts/loc_check.py` | the string table CSV and glossary you name, and the language table | nothing, or a Markdown report with `--report`, never inside the Unity project's own folders |
+| `scripts/loc_check.py` | the string table CSV, glossary, box widths and fonts you name, and the language table | nothing, or a Markdown report with `--report`, never inside the Unity project's own folders |
 | `scripts/loc_common.py` | nothing; shared code for the localisation scripts | the files those scripts write, never inside the Unity project's `Assets`, `Packages`, `ProjectSettings`, `Library` or `UserSettings` folders |
 | `scripts/loc_scan.py` | the scene, prefab and C# files under the folders you name, and an earlier CSV with `--existing` | a Unity Localization CSV only with `--csv`, never inside the Unity project's own folders; otherwise nothing |
 | `scripts/cs_strings.py` | the C# files `loc_scan.py` names; shared code | nothing |
 | `scripts/unity_yaml.py` | the scene and prefab files `loc_scan.py` names; shared code | nothing |
+| `scripts/font_cmap.py` | the fonts and TextMeshPro font assets `loc_check.py fonts` names; shared code | nothing |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
 | `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link or through a linked folder that leads out of the folder it runs in |
 

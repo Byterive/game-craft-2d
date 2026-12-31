@@ -33,6 +33,17 @@ length looks for text that won't fit:
   - right-to-left languages get a note on what TextMeshPro needs, and a
     cell with no letters of that language's script is amber
 
+    python3 scripts/loc_check.py fonts strings.csv --font Fonts/Main.ttf
+        [--font ar=Fonts/NotoNaskhArabic.ttf ...] [--source en]
+        [--report localisation/font-report.md] [--replace] [--json]
+
+fonts lists, per language, the letters in the table that the fonts can't
+draw (red). A --font without a language covers every language; with
+code= it covers that language only, and several fonts for one language
+count together, the way fallback fonts do. It reads .ttf, .otf and .ttc
+files and TextMeshPro font assets saved as text (.asset); a dynamic font
+asset gets a note to check its source font too.
+
 The glossary is a CSV with the columns term, keep (yes or no), note, and
 one column per language named as in the string table (German(de)) or by
 code (de). See skills/2d-localise/templates/glossary.csv.
@@ -50,6 +61,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import font_cmap  # noqa: E402
 import loc_common  # noqa: E402
 import safe_write  # noqa: E402
 
@@ -236,6 +248,59 @@ def check_length(doc, header, rows, source_col, widths=None):
     return f
 
 
+SKIP_IN_TEXT = re.compile(r"\{[^{}]*\}|</?[a-zA-Z][^<>]*>|%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?[sdifxXeEgGc@]")
+
+
+def needed_chars(text):
+    text = SKIP_IN_TEXT.sub("", text)
+    return {c for c in text if not c.isspace() and unicodedata_category(c)[0] != "C"}
+
+
+def unicodedata_category(c):
+    import unicodedata
+    return unicodedata.category(c)
+
+
+def show(c):
+    import unicodedata
+    name = unicodedata.name(c, "U+%04X" % ord(c))
+    return "%s (%s)" % (c, name.lower()) if c.isprintable() else "U+%04X" % ord(c)
+
+
+def check_fonts(doc, header, rows, source_col, fonts):
+    """fonts: list of (code or None, Coverage)."""
+    f = Findings()
+    columns = [source_col] + target_columns(header, source_col)
+    for code, cov in fonts:
+        for n in cov.notes:
+            f.add("note", "", code or "all", "%s: %s" % (os.path.basename(cov.path), n))
+    for col in columns:
+        code = loc_common.code_of(col)
+        own = [cov for c, cov in fonts if c and c.lower() == (code or "").lower()]
+        used = own or [cov for c, cov in fonts if c is None]
+        if not used:
+            f.add("amber", "", col, "no font given for this language")
+            continue
+        have = set()
+        for cov in used:
+            have |= cov.chars
+        where = collections.defaultdict(list)
+        for r in rows:
+            for ch in needed_chars(r.get(col, "")):
+                if ord(ch) not in have:
+                    where[ch].append(r.get(loc_common.KEY) or r.get(loc_common.ID, ""))
+        names = ", ".join(os.path.basename(c.path) for c in used)
+        if where:
+            letters = sorted(where)
+            shown = ", ".join(show(c) for c in letters[:12]) + (" and %d more" % (len(letters) - 12) if len(letters) > 12 else "")
+            rows_hit = sorted({k for c in letters for k in where[c]})
+            f.add("red", ", ".join(rows_hit[:5]) + (" and %d more" % (len(rows_hit) - 5) if len(rows_hit) > 5 else ""), col,
+                  "%d letter%s missing from %s: %s" % (len(letters), "" if len(letters) == 1 else "s", names, shown))
+        else:
+            f.add("green", "", col, "%s cover every letter used" % names)
+    return f
+
+
 def render_report(title, path, f):
     lines = ["# %s" % title, "", "From `%s`. Red breaks text on screen, amber is worth a look." % os.path.basename(path), ""]
     for level in ("red", "amber", "note"):
@@ -308,6 +373,25 @@ def cmd_length(argv):
     return output(f, args, "Text length and direction", files[0], inputs)
 
 
+def cmd_fonts(argv):
+    args, files = parse_args(argv, ("--font", "--source", "--report"), ("--json", "--replace"))
+    if len(files) != 1:
+        raise loc_common.LocError("name one string table CSV")
+    if not args.get("--font"):
+        raise loc_common.LocError("name at least one --font")
+    doc, header, rows, source_col = load_table(files[0], args.get("--source", "en"))
+    fonts = []
+    for spec in args["--font"]:
+        code, path = (spec.split("=", 1) if "=" in spec and not os.path.exists(spec) else (None, spec))
+        try:
+            fonts.append((code, font_cmap.read(path)))
+        except font_cmap.FontError as exc:
+            raise loc_common.LocError(str(exc))
+    f = check_fonts(doc, header, rows, source_col, fonts)
+    inputs = [files[0]] + [cov.path for _, cov in fonts]
+    return output(f, args, "Font coverage", files[0], inputs)
+
+
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
@@ -327,7 +411,7 @@ def main(argv):
         if not problems:
             print("Language table is valid.")
         return 1 if problems else 0
-    commands = {"terms": cmd_terms, "length": cmd_length}
+    commands = {"terms": cmd_terms, "length": cmd_length, "fonts": cmd_fonts}
     if argv[0] not in commands:
         print("error: unknown command %s" % argv[0], file=sys.stderr)
         return 3
