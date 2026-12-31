@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """Find hard-coded UI text in a Unity project, ready for localisation.
 
-Standard library only. Reads the scene (.unity) and prefab (.prefab) files
-under the folders you name. Writes nothing in this version and sends nothing
-anywhere; it never edits the project.
+Standard library only. Reads the scene (.unity), prefab (.prefab) and C#
+(.cs) files under the folders you name. Writes nothing in this version and
+sends nothing anywhere; it never edits the project.
 
-    python3 scripts/loc_scan.py Assets [MORE ...] [--json]
+    python3 scripts/loc_scan.py Assets [MORE ...] [--include-editor] [--json]
 
-It finds TextMeshPro and legacy UI Text, Dropdown options and prefab
-overrides of text in scenes and prefabs saved as text. Files saved in
-binary are skipped with a warning; set Edit > Project Settings > Editor >
-Asset Serialization to Force Text to scan them.
+In scenes and prefabs saved as text it finds TextMeshPro and legacy UI
+Text, Dropdown options and prefab overrides of text. Files saved in binary
+are skipped with a warning; set Edit > Project Settings > Editor > Asset
+Serialization to Force Text to scan them.
+
+In C# it finds string literals put on screen: assigned to .text, passed to
+SetText, IMGUI calls and UI Toolkit constructors. Comments, log calls,
+exceptions and other method arguments are skipped. Scripts in Editor and
+Tests folders are skipped unless you pass --include-editor, since players
+don't see them.
 
 Exit codes: 0 found nothing to look at, 1 found text or skipped files,
 3 a path could not be read.
@@ -22,9 +28,12 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import loc_common  # noqa: E402
+import cs_strings  # noqa: E402
 import unity_yaml  # noqa: E402
 
 SCENE_EXT = (".unity", ".prefab")
+CODE_EXT = (".cs",)
+NOT_PLAYER_DIRS = {"Editor", "Tests", "Test"}
 SKIP_DIRS = {"Library", "Temp", "Logs", "obj", "Build", "Builds", "UserSettings", ".git"}
 DEFAULT_TEXTS = {"new text", "button", "text", "option a", "option b", "option c"}
 
@@ -79,12 +88,40 @@ def scan_scene(path):
     return found, warnings
 
 
-def scan(paths):
+def scan_code(path):
+    with open(path, encoding="utf-8-sig", errors="replace") as fh:
+        src = fh.read()
+    found = []
+    seen = {}
+    for hit in cs_strings.find_ui_text(src):
+        if not worth_translating(hit["text"]):
+            continue
+        key = (hit["class"], hit["text"])
+        seen[key] = seen.get(key, 0) + 1
+        found.append({"file": where(path), "line": hit["line"], "source": "code", "object": hit["class"],
+                      "component": hit["context"],
+                      "location": "%s:%s:%s#%d" % (where(path), hit["class"], hit["text"], seen[key]),
+                      "text": hit["text"], "notes": hit["notes"]})
+    return found
+
+
+def scan(paths, include_editor=False):
     found, warnings = [], []
-    for f in walk(paths, SCENE_EXT):
+    skipped_editor = 0
+    for f in walk(paths, SCENE_EXT + CODE_EXT):
+        if f.endswith(CODE_EXT):
+            parts = set(os.path.normpath(f).split(os.sep)[:-1])
+            if not include_editor and parts & NOT_PLAYER_DIRS:
+                skipped_editor += 1
+                continue
+            found += scan_code(f)
+            continue
         items, warns = scan_scene(f)
         found += items
         warnings += warns
+    if skipped_editor:
+        warnings.append("%d script%s in Editor or Tests folders, since players don't see them; pass --include-editor to scan them" % (
+            skipped_editor, "" if skipped_editor == 1 else "s"))
     return found, warnings
 
 
@@ -106,14 +143,14 @@ def main(argv):
     paths = [a for a in argv if not a.startswith("--")]
     flags = [a for a in argv if a.startswith("--")]
     for f in flags:
-        if f != "--json":
+        if f not in ("--json", "--include-editor"):
             print("error: unknown option %s" % f, file=sys.stderr)
             return 3
     if not paths:
         print("error: name the Assets folder or the files to scan", file=sys.stderr)
         return 3
     try:
-        found, warnings = scan(paths)
+        found, warnings = scan(paths, include_editor="--include-editor" in flags)
     except OSError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return 3
