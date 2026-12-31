@@ -14,3 +14,14 @@ Feedback arrives in three places at once. This kit merges it into one list, mask
 - Player names, handles, mentions and email addresses are masked before anything is written. Keep them masked in labels, reports and tickets, and don't look players up.
 - The scripts write only into the folder you name, normally `playtest/`, never over an input, never to a link, and need `--replace` to replace a file.
 - Labels and their meaning are in `references/labels.md` next to this file.
+
+## Read the files
+
+1. Ask where the feedback is. Save each source into one folder, for example `playtest/raw/`:
+   - Steam: the JSON the store's review API returns for the game, one page or several. When the person asks, Claude may fetch the public reviews with its own web tool and save them; the scripts don't.
+   - Discord: a channel export made with DiscordChatExporter, JSON or CSV. Export only channels the person runs, such as a feedback channel.
+   - itch.io: comments copied from the page into a text file, one per block with a blank line between, and "name - date" on the first line when it is there.
+   - Anything else: a CSV, with `--map` naming its columns.
+2. Check each file was understood before importing it:
+   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/playtest.py read playtest/raw/reviews.json --from steam`
+   It prints the count and the first items without player names. Exit 1 means some items have no date, which matters for the build tag in the next step.

@@ -1,0 +1,11 @@
+{"guild": {"id": "1", "name": "Knight Run"}, "channel": {"id": "2", "name": "playtest-feedback"},
+ "messages": [
+  {"id": "3001", "type": "Default", "timestamp": "2026-12-02T10:15:00+00:00", "content": "the game froze when I paused during the boss intro",
+   "author": {"id": "501", "name": "pixelpat", "nickname": "Pat", "isBot": false}, "attachments": [{"fileName": "freeze.png"}]},
+  {"id": "3002", "type": "Default", "timestamp": "2026-12-10T08:00:00+00:00", "content": "@Pat same here! mail me at pat@example.com <@501>",
+   "author": {"id": "502", "name": "quinn", "nickname": null, "isBot": false}, "attachments": []},
+  {"id": "3003", "type": "GuildMemberJoin", "timestamp": "2026-12-10T08:01:00+00:00", "content": "",
+   "author": {"id": "503", "name": "newbie", "isBot": false}},
+  {"id": "3004", "type": "Default", "timestamp": "2026-12-10T08:02:00+00:00", "content": "Build 0.3.1 is live!",
+   "author": {"id": "504", "name": "KnightBot", "isBot": true}}
+ ]}
