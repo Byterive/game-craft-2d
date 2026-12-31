@@ -155,10 +155,23 @@ def discord_csv(path):
 ITCH_HEAD = re.compile(r"^(?P<name>[^\n]{1,60}?)\s*(?:[-\u2013\u2014|\u00b7]\s*(?P<when>[^\n]{1,40}))?\s*$")
 
 
+WHEN_WORDS = re.compile(r"\d|\bago\b|\b(?:minute|hour|day|week|month|year)s?\b|\byesterday\b|\btoday\b", re.I)
+
+
+def looks_like_header(m):
+    """A first line is "name - date" when the part after the dash looks like a
+    date or "2 days ago", or when it is one word with no sentence ending."""
+    name, when = m.group("name").strip(), (m.group("when") or "").strip()
+    if when:
+        return bool(WHEN_WORDS.search(when)) and len(name.split()) <= 4
+    return " " not in name and not re.search(r"[.!?,:;]$", name) and len(name) <= 32
+
+
 def itch_text(path):
     """Pasted comments: blocks split by a blank line or a line of --- .
-    A block whose first line is short and the rest longer reads the first
-    line as "name - date"; any other block is a comment with no name."""
+    A block of two or more lines whose first line looks like "name - date"
+    (or a single user name) reads it as the author; any other block is a
+    comment with no name."""
     text = _open_text(path).replace("\r\n", "\n")
     blocks = [b.strip() for b in re.split(r"\n\s*(?:-{3,}\s*)?\n", text) if b.strip() and not re.fullmatch(r"-{3,}", b.strip())]
     out = []
@@ -167,6 +180,8 @@ def itch_text(path):
         author, date, body = "unknown", "", b
         if len(lines) > 1 and len(lines[0]) <= 60:
             m = ITCH_HEAD.match(lines[0])
+            if m and not looks_like_header(m):
+                m = None
             if m:
                 author = m.group("name").strip() or "unknown"
                 date = _date_from_text(m.group("when") or "")
