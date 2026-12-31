@@ -49,7 +49,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-asset-licences` | picks AI models whose code and weights allow your use, and flags the traps |
 | `2d-asset-ledger` | logs where each asset came from and checks the ledger before a release |
 | `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and a credits file from the ledger |
-| `2d-store-launch` | Steam and itch.io image sizes and text limits with their sources, page copy from a one-page brief with a text check, and a check of capsules, logos and screenshots before upload |
+| `2d-store-launch` | Steam and itch.io image sizes and text limits with their sources, page copy from a one-page brief with a text check, a check of capsules, logos and screenshots before upload, and a launch checklist with the AI disclosure from the ledger |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
 ## Scripts
@@ -68,6 +68,7 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/capsule_check.py` | the store images and folders you name, and the store size table | nothing; prints the slot each image fills, size, format and transparency findings, and empty slots |
 | `scripts/image_info.py` | the header of the images the store scripts name; shared code | nothing |
 | `scripts/store_text.py` | the page copy file you name, and the store size table | nothing; prints short description length, time-based text, links and tag count |
+| `scripts/launch_checklist.py` | the store art folder, page copy file and ledger you name, and the store and licence tables | `store/launch-checklist.md` (or the `--out` file); it won't replace it without `--replace` |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
 | `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link or through a linked folder that leads out of the folder it runs in |
 
