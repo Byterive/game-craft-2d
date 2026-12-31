@@ -49,6 +49,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-asset-licences` | picks AI models whose code and weights allow your use, and flags the traps |
 | `2d-asset-ledger` | logs where each asset came from and checks the ledger before a release |
 | `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and a credits file from the ledger |
+| `2d-store-launch` | Steam and itch.io image sizes and text limits, each with its source and checked date |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
 ## Scripts
@@ -63,6 +64,7 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/sprite_check.py` | the PNG files you name | nothing; prints findings and suggested Unity import settings |
 | `scripts/disclosure.py` | the ledger CSV and the licence table | `CREDITS.md`, `steam-ai-disclosure.md` and `itch-ai-disclosure.md` in the folder you name; it won't replace them without `--replace` |
 | `scripts/wav_check.py` | the WAV files you name | nothing; prints levels, clipping, silence and loop clicks |
+| `scripts/store_table.py` | the store size table that ships with this plugin | nothing; prints the table or one store's sizes |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
 | `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link or through a linked folder that leads out of the folder it runs in |
 
