@@ -180,6 +180,7 @@ class CapsuleCheckTest(unittest.TestCase):
         self.assertEqual(by["cover.png"]["findings"][0]["level"], "amber")
         self.assertIn("will be cropped", by["cover2.png"]["findings"][0]["text"])
         self.assertIn("2 files for the cover image", json.dumps(res["slots"]))
+        self.assertIn("0 itch.io screenshots; this kit suggests at least 3", json.dumps(res["slots"]))
 
     def test_both_stores_share_screenshots(self):
         self.full_set()
