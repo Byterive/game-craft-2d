@@ -138,12 +138,12 @@ def check_file(store, a, info, doc, how):
         want = store_table.size_text(a)
         same_aspect = a.get("width") and info.width * a["height"] == info.height * a["width"]
         if a["match"] == "exact" and same_aspect:
-            add("red", "%d x %d has the right shape but %s needs exactly %s; scale it" % (info.width, info.height, a["label"], want))
+            add("red", "%d x %d has the right shape, but the %s needs exactly %s; scale it" % (info.width, info.height, a["label"].lower(), want))
         elif a["match"] == "recommended" and info.width >= a["min_width"] and info.height >= a["min_height"]:
             add("amber", "%d x %d is not the %d:%d shape of %s; it will be cropped" % (
                 info.width, info.height, a["width"], a["height"], want))
         else:
-            add("red", "%d x %d; %s needs %s" % (info.width, info.height, a["label"], want))
+            add("red", "%d x %d; the %s needs %s" % (info.width, info.height, a["label"].lower(), want))
     formats = a["formats"] or ["png", "jpg"]
     if info.format not in formats:
         add("red" if a["formats"] else "amber", "%s file; %s takes %s" % (
@@ -209,6 +209,10 @@ def check(paths, stores=("steam",), slots=None, doc=None):
             results.append(entry)
             continue
         store, a = pick
+        if how is None and not size_fits(a, info.width, info.height):
+            for o in doc["stores"][store].get("old_sizes", []):
+                if o["was"] == a["id"] and (info.width, info.height) == (o["width"], o["height"]):
+                    how = "old"
         entry["slot"] = a["id"]
         entry["store"] = store
         entry["findings"] = check_file(store, a, info, doc, how)

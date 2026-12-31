@@ -35,4 +35,11 @@ It matches each file to a slot by a word in its name (header, small, main, verti
 - For the trailer: copy `templates/trailer-shot-list.md` and fill one row per shot with the person. Lead with gameplay in the first seconds, as the template says.
 - Check the art that comes back with `capsule_check.py` before anything is uploaded.
 
+## Launch checklist and AI disclosure
+
+1. Run the ledger check from the `2d-store-disclosure` skill first and settle what it finds.
+2. Write the checklist: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/launch_checklist.py --store steam --title "<game name>"` (`--art`, `--copy`, `--ledger` and `--out` if the files are not at `store-art`, `store/page-copy.md`, `asset-ledger.csv` and `store/launch-checklist.md`).
+3. It runs the image check and the copy check and ticks what passed, and it embeds the Steam AI content answer and the itch.io AI tags that `disclosure.py` drafts from the ledger, so the store form and the credits say the same thing. It never touches its inputs and won't replace an existing checklist without `--replace`. Exit code 1 means a check found something open.
+4. Go through the open items with the person. The bracketed gaps in the AI answer are theirs to fill, as the `2d-store-disclosure` skill says.
+
 The person writes, uploads and submits the store page. Draft and check; don't submit.

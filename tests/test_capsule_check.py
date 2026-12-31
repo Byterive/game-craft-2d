@@ -121,6 +121,7 @@ class CapsuleCheckTest(unittest.TestCase):
         self.png("header.png", 1840, 860)
         self.png("main.png", 1000, 500)
         self.png("x.png", 460, 215)
+        self.png("small.png", 231, 87)
         self.png("shot.png", 1600, 900)
         res = capsule_check.check([self.dir])
         by = {os.path.basename(r["file"]): r for r in res["files"]}
@@ -129,6 +130,7 @@ class CapsuleCheckTest(unittest.TestCase):
         self.assertEqual(by["x.png"]["slot"], "header")
         self.assertIn("old header capsule size", by["x.png"]["findings"][0]["text"])
         self.assertIn("needs at least 1920 x 1080", by["shot.png"]["findings"][0]["text"])
+        self.assertIn("old small capsule size", by["small.png"]["findings"][0]["text"])
 
     def test_screenshot_must_be_16_by_9(self):
         self.png("screenshot.png", 1920, 1200)
