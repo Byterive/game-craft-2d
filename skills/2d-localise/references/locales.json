@@ -1,0 +1,269 @@
+{
+  "about": "Languages the localisation kit knows. header is the column name the kit writes for a Unity Localization CSV; Unity takes the column name from each Locale's Field Name in the CSV extension, so change it with --column if yours differs. rtl means written right to left. wide means each character takes about two Latin characters of width (W3C, Text size in translation). joins means letters change shape and join, which needs text shaping on screen.",
+  "source": "https://www.w3.org/International/articles/article-text-size/index.en",
+  "checked": "2026-12-31",
+  "locales": [
+    {
+      "code": "en",
+      "name": "English",
+      "header": "English(en)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "header": "French(fr)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "header": "German(de)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "header": "Spanish(es)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "it",
+      "name": "Italian",
+      "header": "Italian(it)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "pt-BR",
+      "name": "Portuguese (Brazil)",
+      "header": "Portuguese (Brazil)(pt-BR)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "nl",
+      "name": "Dutch",
+      "header": "Dutch(nl)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "sv",
+      "name": "Swedish",
+      "header": "Swedish(sv)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "pl",
+      "name": "Polish",
+      "header": "Polish(pl)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "tr",
+      "name": "Turkish",
+      "header": "Turkish(tr)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "header": "Vietnamese(vi)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "id",
+      "name": "Indonesian",
+      "header": "Indonesian(id)",
+      "script": "Latin",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "header": "Russian(ru)",
+      "script": "Cyrillic",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian",
+      "header": "Ukrainian(uk)",
+      "script": "Cyrillic",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "el",
+      "name": "Greek",
+      "header": "Greek(el)",
+      "script": "Greek",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "header": "Japanese(ja)",
+      "script": "Japanese",
+      "rtl": false,
+      "wide": true,
+      "joins": false
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "header": "Korean(ko)",
+      "script": "Hangul",
+      "rtl": false,
+      "wide": true,
+      "joins": false
+    },
+    {
+      "code": "zh-Hans",
+      "name": "Chinese (Simplified)",
+      "header": "Chinese (Simplified)(zh-Hans)",
+      "script": "Han",
+      "rtl": false,
+      "wide": true,
+      "joins": false
+    },
+    {
+      "code": "zh-Hant",
+      "name": "Chinese (Traditional)",
+      "header": "Chinese (Traditional)(zh-Hant)",
+      "script": "Han",
+      "rtl": false,
+      "wide": true,
+      "joins": false
+    },
+    {
+      "code": "th",
+      "name": "Thai",
+      "header": "Thai(th)",
+      "script": "Thai",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "header": "Hindi(hi)",
+      "script": "Devanagari",
+      "rtl": false,
+      "wide": false,
+      "joins": false
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "header": "Arabic(ar)",
+      "script": "Arabic",
+      "rtl": true,
+      "wide": false,
+      "joins": true
+    },
+    {
+      "code": "fa",
+      "name": "Persian",
+      "header": "Persian(fa)",
+      "script": "Arabic",
+      "rtl": true,
+      "wide": false,
+      "joins": true
+    },
+    {
+      "code": "ur",
+      "name": "Urdu",
+      "header": "Urdu(ur)",
+      "script": "Arabic",
+      "rtl": true,
+      "wide": false,
+      "joins": true
+    },
+    {
+      "code": "he",
+      "name": "Hebrew",
+      "header": "Hebrew(he)",
+      "script": "Hebrew",
+      "rtl": true,
+      "wide": false,
+      "joins": false
+    }
+  ],
+  "expansion": {
+    "about": "How much longer text gets when English is translated into European languages, from IBM's guidelines as quoted by the W3C. factor is the top of each range, as a multiple of the English length.",
+    "source": "https://www.w3.org/International/articles/article-text-size/index.en",
+    "checked": "2026-12-31",
+    "bands": [
+      {
+        "up_to": 10,
+        "range": "200 to 300%",
+        "factor": 3.0
+      },
+      {
+        "up_to": 20,
+        "range": "180 to 200%",
+        "factor": 2.0
+      },
+      {
+        "up_to": 30,
+        "range": "160 to 180%",
+        "factor": 1.8
+      },
+      {
+        "up_to": 50,
+        "range": "140 to 160%",
+        "factor": 1.6
+      },
+      {
+        "up_to": 70,
+        "range": "151 to 170%",
+        "factor": 1.7
+      },
+      {
+        "up_to": null,
+        "range": "130%",
+        "factor": 1.3
+      }
+    ]
+  }
+}
