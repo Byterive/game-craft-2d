@@ -106,3 +106,46 @@ class TermsTest(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LengthTest(Base):
+    HEAD = ["Key", "Id", "English(en)", "German(de)", "Japanese(ja)", "Arabic(ar)", "Hebrew(he)"]
+
+    def rows(self):
+        return [
+            {"Key": "menu.play", "English(en)": "Play", "German(de)": "Spielen", "Japanese(ja)": "\u30d7\u30ec\u30a4\u3059\u308b",
+             "Arabic(ar)": "\u0627\u0644\u0639\u0628", "Hebrew(he)": "Play"},
+            {"Key": "menu.options", "English(en)": "Options", "German(de)": "Einstellungsm\u00f6glichkeiten des Spiels"},
+            {"Key": "menu.quit", "English(en)": "Quit the game now"},
+        ]
+
+    def widths(self, rows):
+        path = os.path.join(self.tmp, "localisation", "widths.csv")
+        loc_common.write_csv(path, ["Key", "max"], rows, replace_ok=True)
+        return path
+
+    def test_without_widths(self):
+        code, found = self.findings("length", self.table(self.rows(), header=self.HEAD))
+        self.assertEqual(code, 1)
+        texts = [(f["key"], f["column"], f["level"], f["text"]) for f in found]
+        self.assertTrue(any(k == "menu.options" and c == "German(de)" and l == "amber" and "longer than the 21 expected" in t
+                            for k, c, l, t in texts), texts)
+        self.assertFalse(any(k == "menu.play" and c == "German(de)" for k, c, l, t in texts))
+        self.assertTrue(any(k == "menu.play" and c == "Hebrew(he)" and "no Hebrew letters" in t for k, c, l, t in texts))
+        self.assertTrue(any(c == "Arabic(ar)" and "does not shape them" in t for k, c, l, t in texts))
+        self.assertTrue(any(c == "Hebrew(he)" and "right to left" in t and "shape" not in t for k, c, l, t in texts))
+        self.assertTrue(any("2 short strings" in t for k, c, l, t in texts))
+
+    def test_with_widths(self):
+        widths = self.widths([{"Key": "menu.play", "max": "8"}, {"Key": "menu.quit", "max": "20"}, {"Key": "gone", "max": "5"}])
+        code, found = self.findings("length", self.table(self.rows(), header=self.HEAD), "--widths", widths)
+        self.assertEqual(code, 2)
+        texts = [(f["key"], f["column"], f["level"], f["text"]) for f in found]
+        self.assertIn(("menu.play", "Japanese(ja)", "red", "10 characters wide; the box holds 8"), texts)
+        self.assertFalse(any(k == "menu.play" and c == "German(de)" for k, c, l, t in texts))
+        self.assertTrue(any(k == "menu.quit" and c == "German(de)" and "may grow to 34, past the box of 20" in t for k, c, l, t in texts))
+        self.assertTrue(any(k == "gone" and "not in the string table" in t for k, c, l, t in texts))
+
+    def test_bad_widths_file(self):
+        bad = self.widths([{"Key": "menu.play", "max": "wide"}])
+        self.assertEqual(self.run_cli("length", self.table(self.rows(), header=self.HEAD), "--widths", bad)[0], 3)

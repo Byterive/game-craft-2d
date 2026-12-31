@@ -53,7 +53,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-asset-ledger` | logs where each asset came from and checks the ledger before a release |
 | `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and a credits file from the ledger |
 | `2d-store-launch` | Steam and itch.io image sizes and text limits with their sources, page copy from a one-page brief with a text check, a check of capsules, logos and screenshots before upload, and a launch checklist with the AI disclosure from the ledger |
-| `2d-localise` | finds hard-coded UI text in scenes, prefabs and C# and writes it as a Unity Localization CSV with stable keys, and checks translations for broken placeholders and glossary terms; the project's own files are never edited |
+| `2d-localise` | finds hard-coded UI text in scenes, prefabs and C# and writes it as a Unity Localization CSV with stable keys, and checks translations for broken placeholders, glossary terms, text that won't fit and right-to-left needs; the project's own files are never edited |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
 ## Scripts

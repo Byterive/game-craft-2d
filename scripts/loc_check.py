@@ -20,6 +20,19 @@ terms checks every translated cell against the English:
   - a translation that is the same as the English: amber
   - empty cells are counted per language
 
+    python3 scripts/loc_check.py length strings.csv [--widths widths.csv]
+        [--source en] [--report localisation/length-report.md] [--replace] [--json]
+
+length looks for text that won't fit:
+  - with a widths file (columns Key and max, in characters): a translation
+    longer than its box is red, and an empty cell whose English could grow
+    past the box (by the W3C text growth table) is amber
+  - without one: a translation longer than even the expected growth is
+    amber, and a note counts the short strings that may grow up to 3 times
+  - Japanese, Korean and Chinese count two widths per character
+  - right-to-left languages get a note on what TextMeshPro needs, and a
+    cell with no letters of that language's script is amber
+
 The glossary is a CSV with the columns term, keep (yes or no), note, and
 one column per language named as in the string table (German(de)) or by
 code (de). See skills/2d-localise/templates/glossary.csv.
@@ -154,6 +167,75 @@ def check_terms(header, rows, source_col, glossary=()):
     return f
 
 
+SCRIPT_RANGES = {"Arabic": r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]",
+                 "Hebrew": r"[\u0590-\u05FF\uFB1D-\uFB4F]"}
+
+
+def load_widths(path):
+    header, rows = loc_common.read_csv(path)
+    if "max" not in header or loc_common.KEY not in header:
+        raise loc_common.LocError("%s needs the columns Key and max" % path)
+    out = {}
+    for r in rows:
+        try:
+            out[r[loc_common.KEY]] = int(r["max"])
+        except ValueError:
+            raise loc_common.LocError("%s: max for %s must be a whole number" % (path, r[loc_common.KEY]))
+    return out
+
+
+def width_of(text, wide):
+    flat = " ".join(text.split())
+    return len(flat) * (2 if wide else 1)
+
+
+def check_length(doc, header, rows, source_col, widths=None):
+    import math
+    f = Findings()
+    targets = target_columns(header, source_col)
+    short = 0
+    for col in targets:
+        loc = loc_common.locale(doc, loc_common.code_of(col) or "") or {}
+        if loc.get("rtl"):
+            text = "right to left: turn on Right To Left Text (m_isRightToLeft) on TextMeshPro components, mirror layouts that point a direction, and check every screen"
+            if loc.get("joins"):
+                text += ". %s letters join and change shape, and TextMeshPro does not shape them by itself, so add a shaping step or plugin and check it on screen" % loc.get("script")
+            f.add("note", "", col, text)
+    for r in rows:
+        key = r.get(loc_common.KEY) or r.get(loc_common.ID, "")
+        src = " ".join(r.get(source_col, "").split())
+        n = len(src)
+        if not n:
+            continue
+        factor = loc_common.expansion(doc, n)
+        predicted = int(math.ceil(n * factor))
+        if n <= 10:
+            short += 1
+        box = (widths or {}).get(key)
+        for col in targets:
+            loc = loc_common.locale(doc, loc_common.code_of(col) or "") or {}
+            tr = r.get(col, "")
+            wide = bool(loc.get("wide"))
+            if tr.strip():
+                w = width_of(tr, wide)
+                if box is not None and w > box:
+                    f.add("red", key, col, "%d characters%s; the box holds %d" % (w, " wide" if wide else "", box))
+                elif box is None and not wide and w > predicted:
+                    f.add("amber", key, col, "%d characters, longer than the %d expected from %d English characters; check it fits" % (w, predicted, n))
+                script = loc.get("script")
+                if loc.get("rtl") and script in SCRIPT_RANGES and not re.search(SCRIPT_RANGES[script], tr):
+                    f.add("amber", key, col, "no %s letters; is it translated?" % script)
+            elif box is not None and not wide and predicted > box:
+                f.add("amber", key, col, "not translated yet; %d English characters may grow to %d, past the box of %d" % (n, predicted, box))
+    if widths is None and short:
+        f.add("note", "", "", "%d short strings (10 characters or fewer) may grow up to 3 times in European languages; pass --widths with box sizes, or check those screens in the longest language" % short)
+    if widths:
+        known = {r.get(loc_common.KEY) for r in rows}
+        for k in sorted(set(widths) - known):
+            f.add("amber", k, "", "is in the widths file but not in the string table")
+    return f
+
+
 def render_report(title, path, f):
     lines = ["# %s" % title, "", "From `%s`. Red breaks text on screen, amber is worth a look." % os.path.basename(path), ""]
     for level in ("red", "amber", "note"):
@@ -215,6 +297,17 @@ def cmd_terms(argv):
     return output(f, args, "Terms and placeholders", files[0], inputs)
 
 
+def cmd_length(argv):
+    args, files = parse_args(argv, ("--widths", "--source", "--report"), ("--json", "--replace"))
+    if len(files) != 1:
+        raise loc_common.LocError("name one string table CSV")
+    doc, header, rows, source_col = load_table(files[0], args.get("--source", "en"))
+    widths = load_widths(args["--widths"]) if args.get("--widths") else None
+    f = check_length(doc, header, rows, source_col, widths)
+    inputs = [files[0]] + ([args["--widths"]] if args.get("--widths") else [])
+    return output(f, args, "Text length and direction", files[0], inputs)
+
+
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
@@ -234,7 +327,7 @@ def main(argv):
         if not problems:
             print("Language table is valid.")
         return 1 if problems else 0
-    commands = {"terms": cmd_terms}
+    commands = {"terms": cmd_terms, "length": cmd_length}
     if argv[0] not in commands:
         print("error: unknown command %s" % argv[0], file=sys.stderr)
         return 3
