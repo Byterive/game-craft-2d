@@ -57,7 +57,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and a credits file from the ledger |
 | `2d-store-launch` | Steam and itch.io image sizes and text limits with their sources, page copy from a one-page brief with a text check, a check of capsules, logos and screenshots before upload, and a launch checklist with the AI disclosure from the ledger |
 | `2d-localise` | finds hard-coded UI text in scenes, prefabs and C# and writes it as a Unity Localization CSV with stable keys, and checks translations for broken placeholders, glossary terms, text that won't fit, right-to-left needs and letters the fonts can't draw; the project's own files are never edited |
-| `2d-playtest` | merges Steam reviews, Discord exports and itch.io comments into one masked list by build, for Claude to label |
+| `2d-playtest` | merges Steam reviews, Discord exports and itch.io comments into one masked list by build, and has Claude label it in batches with a repeat check |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
 ## Scripts
@@ -83,7 +83,7 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/cs_strings.py` | the C# files `loc_scan.py` names; shared code | nothing |
 | `scripts/unity_yaml.py` | the scene and prefab files `loc_scan.py` names; shared code | nothing |
 | `scripts/font_cmap.py` | the fonts and TextMeshPro font assets `loc_check.py fonts` names; shared code | nothing |
-| `scripts/playtest.py` | the feedback files, builds file and earlier output you name | for `import`, the `--out` file, plus a random `.mask-salt` key next to it on the first run; nothing for `read` |
+| `scripts/playtest.py` | the feedback files, builds file, batches, labels and earlier output you name | for `import` and `merge`, the `--out` file (and a random `.mask-salt` key next to it on the first import); for `batch`, the batch files, `labels.csv` and `map.json` in `--out-dir`; nothing for `read` |
 | `scripts/feedback_mask.py` | the `.mask-salt` key; shared code | the key, once |
 | `scripts/feedback_read.py` | the Steam, Discord, itch.io and CSV files `playtest.py` names; shared code | nothing |
 | `scripts/playtest_common.py` | the feedback files the playtest scripts name; shared code | the files those scripts write, in the folder you name |
