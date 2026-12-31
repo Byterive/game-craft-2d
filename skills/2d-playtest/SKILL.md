@@ -45,3 +45,10 @@ Feedback arrives in three places at once. This kit merges it into one list, mask
 4. Merge: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/playtest.py merge playtest/feedback.jsonl --batches playtest/batches --out playtest/labelled.jsonl`
    It refuses a label outside the five, and prints how often the repeated items got the same label. Under 80 percent, or bug, request and balance items without an issue name, means another pass: say so to the person rather than reporting the counts.
 5. After a new import, `batch` only takes items without a label; `--all` labels everything again.
+
+## Report
+
+1. `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/playtest.py report playtest/labelled.jsonl --out playtest/report.md --tickets playtest/bug-tickets.md`
+2. The report has counts by label, the top issues ranked by how many different players raised them (with items, builds and short masked quotes), what players like, a table by build with Steam review ratings, the top issues build by build, and what needs another look.
+3. Tell the person the two or three things that matter: the top issues, whether the latest build made them better or worse, and anything still unlabelled or disputed. Give the numbers from the report, not from memory.
+4. `bug-tickets.md` holds one draft per bug issue: reports, players, builds, first and last date, platforms players named, and quotes, with brackets for steps, expected and actual. The person files them in their own tracker; don't post them anywhere.
