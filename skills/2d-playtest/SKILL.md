@@ -25,3 +25,13 @@ Feedback arrives in three places at once. This kit merges it into one list, mask
 2. Check each file was understood before importing it:
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/playtest.py read playtest/raw/reviews.json --from steam`
    It prints the count and the first items without player names. Exit 1 means some items have no date, which matters for the build tag in the next step.
+
+## Merge, mask and tag builds
+
+1. Ask for the build history and write `playtest/builds.csv` with the columns `version` and `date` (the day each build went out).
+2. Merge everything into one file:
+   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/playtest.py import --steam playtest/raw/reviews.json --discord playtest/raw/feedback.json --itch playtest/raw/itch.txt --builds playtest/builds.csv --out playtest/feedback.jsonl`
+3. What it does: masks player names as `player-3fa2c1`, and emails, mentions, Steam ids and profile links, and long numbers in the text; gives each item a build (a version the player names, else the last build out on its date, else `--build`); keeps the same text from the same player once and lists the copies in `seen_in`.
+4. The mask key is a random `.mask-salt` file in the output folder, so masks stay the same between runs. It is the only way back from a mask to a name, so tell the person to keep it out of anything shared, and don't read it into the conversation.
+5. Masking is pattern-based: a name typed into a message without an @ ("thanks Pat") stays. Read the quotes before they go anywhere public.
+6. For new feedback later, import into a new file with the old one as `--existing`; items keep their labels and only new ones are added.
