@@ -41,6 +41,15 @@ one empty row per line. About --repeat percent of the items appear a second
 time under another line id in a later batch, so the labels can be checked
 against each other. map.json says which line is which item.
 
+    python3 scripts/playtest.py report playtest/labelled.jsonl
+        --out playtest/report.md [--tickets playtest/bug-tickets.md]
+        [--top 10] [--quotes 2] [--replace]
+
+report writes a Markdown report: counts by label, the top issues with how
+many items and players raised them, in which builds, with short masked
+quotes, what players like, the change from build to build, and what needs
+another look. --tickets writes one bug ticket draft per bug issue.
+
 merge reads labels.csv, checks every label is one of bug, request,
 balance, praise or other, and writes the labelled items. It prints how often
 the repeated items got the same label; under 80 percent means the labels
@@ -388,7 +397,153 @@ def cmd_merge(argv):
     return code
 
 
-COMMANDS = {"read": cmd_read, "import": cmd_import, "batch": cmd_batch, "merge": cmd_merge}
+PLATFORM = re.compile(r"\b(Windows(?: \d+)?|macOS|Mac|Linux|Steam Deck|Android|iOS|iPhone|iPad|Switch|"
+                      r"(?:GTX|RTX|RX) ?\d{3,4}\w*|Intel (?:UHD|Iris)\w*)\b", re.I)
+
+
+def version_key(v):
+    parts = re.findall(r"\d+|\D+", v or "")
+    return [(0, int(p)) if p.isdigit() else (1, p) for p in parts] or [(2, "")]
+
+
+def quote(text, limit=160):
+    flat = " ".join(text.split())
+    return flat if len(flat) <= limit else flat[:limit - 3].rsplit(" ", 1)[0] + "..."
+
+
+def md_cell(text):
+    return text.replace("|", "\\|")
+
+
+def group_issues(items):
+    groups = {}
+    for it in items:
+        if not it.get("label") or not it.get("issue"):
+            continue
+        groups.setdefault((it["label"], it["issue"]), []).append(it)
+    return groups
+
+
+def has(n, noun=""):
+    """'1 has' or '3 have', with an optional noun: '1 item has', '3 items have'."""
+    if noun:
+        return "%d %s%s %s" % (n, noun, "" if n == 1 else "s", "has" if n == 1 else "have")
+    return "%d %s" % (n, "has" if n == 1 else "have")
+
+
+def render_report(items, top=10, quotes=2, today=None):
+    import collections
+    import datetime
+    today = today or datetime.date.today().isoformat()
+    labelled = [i for i in items if i.get("label")]
+    by_label = collections.Counter(i["label"] for i in labelled)
+    sources = collections.Counter(i["source"] for i in items)
+    builds = sorted({i.get("build") or "" for i in items}, key=version_key)
+    lines = ["# Playtest report", "",
+             "Written by `playtest.py report` on %s from %d items (%s). %s no label yet. Player names are masked; "
+             "counts come from the labels, so check the labels before acting on a count." % (
+                 today, len(items), ", ".join("%s %d" % kv for kv in sorted(sources.items())),
+                 has(len(items) - len(labelled))), ""]
+    lines += ["## By label", "", "| label | items | share |", "|---|---|---|"]
+    for label in pc.LABELS:
+        n = by_label.get(label, 0)
+        lines.append("| %s | %d | %s |" % (label, n, "%.0f%%" % (100.0 * n / len(labelled)) if labelled else "-"))
+    groups = group_issues(labelled)
+
+    def ranked(labels):
+        rows = [(k, v) for k, v in groups.items() if k[0] in labels]
+        return sorted(rows, key=lambda kv: (-len({i["author"] for i in kv[1]}), -len(kv[1]), kv[0][1]))
+
+    def issue_table(rows):
+        out = ["| issue | label | items | players | builds | what players said |", "|---|---|---|---|---|---|"]
+        for (label, issue), its in rows[:top]:
+            b = sorted({i.get("build") or "?" for i in its}, key=version_key)
+            said = " / ".join('"%s"' % md_cell(quote(i["text"])) for i in its[:quotes])
+            out.append("| %s | %s | %d | %d | %s | %s |" % (md_cell(issue), label, len(its), len({i["author"] for i in its}),
+                                                          ", ".join(b), said))
+        return out
+
+    problems = ranked(("bug", "balance", "request"))
+    lines += ["", "## Top issues", "", "Ranked by how many different players raised each one."]
+    lines += [""] + (issue_table(problems) if problems else ["No bug, balance or request items with an issue name yet."])
+    liked = ranked(("praise",))
+    if liked:
+        lines += ["", "## What players like", ""] + issue_table(liked)
+    if len(builds) > 1:
+        lines += ["", "## By build", "", "| build | items | " + " | ".join(pc.LABELS) + " | positive reviews | negative reviews |",
+                  "|---|---|" + "---|" * len(pc.LABELS) + "---|---|"]
+        for b in builds:
+            its = [i for i in items if (i.get("build") or "") == b]
+            c = collections.Counter(i.get("label") for i in its)
+            pos = sum(1 for i in its if i.get("rating") == "positive")
+            neg = sum(1 for i in its if i.get("rating") == "negative")
+            lines.append("| %s | %d | %s | %d | %d |" % (b or "unknown", len(its), " | ".join(str(c.get(l, 0)) for l in pc.LABELS), pos, neg))
+        if problems:
+            lines += ["", "Top issues by build:", ""]
+            for (label, issue), its in problems[:top]:
+                c = collections.Counter(i.get("build") or "unknown" for i in its)
+                lines.append("- %s: %s" % (issue, ", ".join("%s %d" % (b or "unknown", c.get(b or "unknown", 0)) for b in builds)))
+    check = [i for i in labelled if "; check" in (i.get("note") or "") or i.get("note", "").startswith("labelled ")]
+    no_issue = [i for i in labelled if i["label"] in ("bug", "request", "balance") and not i.get("issue")]
+    if check or no_issue or len(labelled) < len(items):
+        lines += ["", "## Needs another look", ""]
+        if len(labelled) < len(items):
+            lines.append("- %s no label yet." % has(len(items) - len(labelled), "item"))
+        if check:
+            lines.append("- %d item%s got two different labels: %s." % (len(check), "" if len(check) == 1 else "s",
+                                                                       ", ".join(i["id"] for i in check[:10])))
+        if no_issue:
+            lines.append("- %d bug, request or balance %s no issue name, so %s not in Top issues." % (
+                len(no_issue), "item has" if len(no_issue) == 1 else "items have", "it is" if len(no_issue) == 1 else "they are"))
+    return "\n".join(lines) + "\n"
+
+
+def render_tickets(items, quotes=3):
+    groups = group_issues([i for i in items if i.get("label") == "bug"])
+    rows = sorted(groups.items(), key=lambda kv: (-len({i["author"] for i in kv[1]}), -len(kv[1]), kv[0][1]))
+    out = ["# Bug ticket drafts", "",
+           "One draft per bug issue, from labelled playtest feedback. Fill in the bracketed parts after trying to reproduce it; "
+           "player names are masked, so keep them that way in your tracker.", ""]
+    if not rows:
+        out.append("No bug items with an issue name yet.")
+    for (_, issue), its in rows:
+        dates = sorted(i["date"] for i in its if i.get("date"))
+        builds = sorted({i.get("build") or "unknown" for i in its}, key=version_key)
+        platforms = sorted({m.group(0) for i in its for m in PLATFORM.finditer(i["text"])}, key=str.lower)
+        out += ["## %s" % issue, "",
+                "- **Reports:** %d from %d players (%s)" % (len(its), len({i["author"] for i in its}),
+                                                          ", ".join(sorted({i["source"] for i in its}))),
+                "- **Builds:** %s" % ", ".join(builds),
+                "- **First and last report:** %s" % (("%s to %s" % (dates[0], dates[-1])) if dates else "no dates"),
+                "- **Platforms mentioned:** %s" % (", ".join(platforms) if platforms else "none; ask in the reply"),
+                "- **Severity:** [crash, blocks progress, annoying, cosmetic]",
+                "", "Steps to reproduce:", "", "1. [from the reports below]", "",
+                "Expected: [what should happen]", "", "Actual: [what players say happens]", "", "What players said:", ""]
+        out += ["> %s (%s, %s)" % (quote(i["text"], 300), i["author"], i.get("build") or "unknown build") for i in its[:quotes]]
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+def cmd_report(argv):
+    opts, files = parse(argv, ("--out", "--tickets", "--top", "--quotes"), ("--replace",))
+    if len(files) != 1 or not opts.get("--out"):
+        raise pc.FeedbackError("use: playtest.py report LABELLED.jsonl --out playtest/report.md")
+    items = pc.read_items(files[0])
+    top, quotes = int(opts.get("--top", 10)), int(opts.get("--quotes", 2))
+    targets = [(opts["--out"], render_report(items, top, quotes))]
+    if opts.get("--tickets"):
+        targets.append((opts["--tickets"], render_tickets(items)))
+    replace_ok = bool(opts.get("--replace"))
+    for path, _ in targets:
+        pc.ensure_folder(path)
+        safe_write.check_target(os.path.normpath(path), inputs=[files[0]], replace_ok=replace_ok)
+    for path, text in targets:
+        pc.write_text(os.path.normpath(path), text, inputs=[files[0]], replace_ok=replace_ok)
+        print("Wrote %s" % path)
+    return 0 if all(i.get("label") for i in items) else 1
+
+
+COMMANDS = {"read": cmd_read, "import": cmd_import, "batch": cmd_batch, "merge": cmd_merge, "report": cmd_report}
 
 
 def main(argv):
