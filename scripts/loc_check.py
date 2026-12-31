@@ -7,15 +7,212 @@ Sends nothing anywhere.
 
     python3 scripts/loc_check.py table       # print the language table as Markdown
     python3 scripts/loc_check.py validate    # check the language table itself
+    python3 scripts/loc_check.py terms strings.csv [--glossary glossary.csv]
+        [--source en] [--report localisation/terms-report.md] [--replace] [--json]
+
+terms checks every translated cell against the English:
+  - placeholders ({0}, {name}, %d) that are missing or added: red, they
+    break or show the wrong value on screen
+  - rich text tags (<b>, <color=#f00>) and line breaks that differ: amber
+  - glossary terms: a keep term must stay as it is, and a term with a
+    translation for that language should use it: amber
+  - the same English translated two ways in one language: amber
+  - a translation that is the same as the English: amber
+  - empty cells are counted per language
+
+The glossary is a CSV with the columns term, keep (yes or no), note, and
+one column per language named as in the string table (German(de)) or by
+code (de). See skills/2d-localise/templates/glossary.csv.
+
+--report writes the findings as Markdown for a translator, never inside the
+Unity project's own folders and never over an input.
 
 Exit codes: 0 fine, 1 something to look at, 2 something that will break on
 screen, 3 a file could not be read or bad input.
 """
+import collections
+import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import loc_common  # noqa: E402
+import safe_write  # noqa: E402
+
+LEVEL = {"note": 0, "green": 0, "amber": 1, "red": 2}
+PLACEHOLDER = re.compile(r"\{[^{}\s][^{}]*\}|%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?[sdifxXeEgGc@]")
+TAG = re.compile(r"</?[a-zA-Z][^<>]*>")
+
+
+class Findings:
+    def __init__(self):
+        self.items = []
+
+    def add(self, level, key, column, text):
+        self.items.append({"level": level, "key": key, "column": column, "text": text})
+
+    def worst(self):
+        return max([LEVEL[i["level"]] for i in self.items] or [0])
+
+
+def target_columns(header, source_col):
+    return [h for h in header if loc_common.code_of(h) and h != source_col]
+
+
+def load_table(path, source):
+    doc = loc_common.load_locales()
+    header, rows = loc_common.read_csv(path)
+    source_col = loc_common.header_for(doc, source)
+    if source_col not in header:
+        raise loc_common.LocError("%s has no %s column; pass --source with the column name" % (path, source_col))
+    return doc, header, rows, source_col
+
+
+def load_glossary(path, doc, targets):
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        import csv
+        reader = csv.DictReader(fh)
+        if not reader.fieldnames or "term" not in reader.fieldnames:
+            raise loc_common.LocError("%s needs a term column" % path)
+        cols = {}
+        for name in reader.fieldnames:
+            if name in ("term", "keep", "note"):
+                continue
+            try:
+                col = loc_common.header_for(doc, name)
+            except loc_common.LocError:
+                continue
+            code = loc_common.code_of(col)
+            for t in targets:
+                if loc_common.code_of(t) == code:
+                    cols[name] = t
+        terms = []
+        for row in reader:
+            term = (row.get("term") or "").strip()
+            if not term:
+                continue
+            keep = (row.get("keep") or "").strip().lower() in ("yes", "y", "true", "1")
+            translations = {cols[c]: (row.get(c) or "").strip() for c in cols if (row.get(c) or "").strip()}
+            terms.append({"term": term, "keep": keep, "translations": translations,
+                          "pattern": re.compile(r"(?<!\w)%s(?!\w)" % re.escape(term), re.I)})
+        return terms
+
+
+def counts(pattern, text):
+    return collections.Counter(pattern.findall(text))
+
+
+def check_terms(header, rows, source_col, glossary=()):
+    f = Findings()
+    targets = target_columns(header, source_col)
+    if not targets:
+        f.add("amber", "", "", "no language columns besides %s; add them with loc_scan.py --locales" % source_col)
+    empty = collections.Counter()
+    seen = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in rows:
+        key = r.get(loc_common.KEY) or r.get(loc_common.ID, "")
+        src = r.get(source_col, "")
+        src_ph, src_tags = counts(PLACEHOLDER, src), counts(TAG, src)
+        for col in targets:
+            tr = r.get(col, "")
+            if not tr.strip():
+                empty[col] += 1
+                continue
+            seen[col][" ".join(src.split()).lower()].append((key, tr))
+            ph = counts(PLACEHOLDER, tr)
+            missing, extra = src_ph - ph, ph - src_ph
+            if missing:
+                f.add("red", key, col, "missing %s, which the English has" % ", ".join(sorted(missing)))
+            if extra:
+                f.add("red", key, col, "has %s, which the English doesn't" % ", ".join(sorted(extra)))
+            if counts(TAG, tr) != src_tags:
+                f.add("amber", key, col, "rich text tags differ from the English")
+            if src.count("\n") != tr.count("\n"):
+                f.add("amber", key, col, "%d line breaks, the English has %d" % (tr.count("\n"), src.count("\n")))
+            kept_terms = [g for g in glossary if g["keep"] and g["pattern"].search(src)]
+            if tr.strip() == src.strip() and len(re.findall(r"[^\W\d_]", src)) >= 4 and \
+                    not (kept_terms and all(g["pattern"].fullmatch(src.strip()) for g in kept_terms)):
+                f.add("amber", key, col, "same as the English; is it translated?")
+            for g in glossary:
+                if not g["pattern"].search(src):
+                    continue
+                if g["keep"] and not re.search(re.escape(g["term"]), tr):
+                    f.add("amber", key, col, "the glossary says keep \"%s\" as it is" % g["term"])
+                elif not g["keep"] and col in g["translations"] and \
+                        g["translations"][col].lower() not in tr.lower():
+                    f.add("amber", key, col, "the glossary says \"%s\" is \"%s\"" % (g["term"], g["translations"][col]))
+    for col, groups in seen.items():
+        for src, items in groups.items():
+            variants = sorted({t for _, t in items})
+            if len(variants) > 1:
+                f.add("amber", ", ".join(k for k, _ in items), col, "the same English is translated %d ways: %s" % (
+                    len(variants), " / ".join(repr(v) for v in variants)))
+    for col in targets:
+        if empty[col]:
+            f.add("note", "", col, "%d of %d rows have no translation yet" % (empty[col], len(rows)))
+    return f
+
+
+def render_report(title, path, f):
+    lines = ["# %s" % title, "", "From `%s`. Red breaks text on screen, amber is worth a look." % os.path.basename(path), ""]
+    for level in ("red", "amber", "note"):
+        items = [i for i in f.items if i["level"] == level]
+        if not items:
+            continue
+        lines += ["## %s" % {"red": "Fix", "amber": "Check", "note": "Notes"}[level], "",
+                  "| key | language | finding |", "|---|---|---|"]
+        for i in items:
+            lines.append("| %s | %s | %s |" % (i["key"].replace("|", "\\|"), i["column"], i["text"].replace("|", "\\|")))
+        lines.append("")
+    if not f.items:
+        lines.append("Nothing found.")
+    return "\n".join(lines) + "\n"
+
+
+def output(f, args, title, csv_path, inputs):
+    if args.get("--json"):
+        print(json.dumps({"findings": f.items}, indent=2, ensure_ascii=False))
+    else:
+        for i in f.items:
+            print("%-5s %-22s %-14s %s" % (i["level"], i["key"][:22], i["column"], i["text"]))
+        print("Result: %s" % {0: "green", 1: "amber", 2: "red"}[f.worst()])
+    if args.get("--report"):
+        loc_common.write_report(os.path.normpath(args["--report"]), render_report(title, csv_path, f),
+                                inputs=inputs, replace_ok=bool(args.get("--replace")))
+        print("Wrote %s" % args["--report"])
+    return f.worst()
+
+
+def parse_args(argv, valued, flags):
+    args, files = {}, []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in valued and i + 1 < len(argv):
+            args.setdefault(a, []).append(argv[i + 1]) if a in ("--font",) else args.__setitem__(a, argv[i + 1])
+            i += 2
+            continue
+        if a in flags:
+            args[a] = True
+        elif a.startswith("--"):
+            raise loc_common.LocError("unknown option %s" % a)
+        else:
+            files.append(a)
+        i += 1
+    return args, files
+
+
+def cmd_terms(argv):
+    args, files = parse_args(argv, ("--glossary", "--source", "--report"), ("--json", "--replace"))
+    if len(files) != 1:
+        raise loc_common.LocError("name one string table CSV")
+    doc, header, rows, source_col = load_table(files[0], args.get("--source", "en"))
+    targets = target_columns(header, source_col)
+    glossary = load_glossary(args["--glossary"], doc, targets) if args.get("--glossary") else []
+    f = check_terms(header, rows, source_col, glossary)
+    inputs = [files[0]] + ([args["--glossary"]] if args.get("--glossary") else [])
+    return output(f, args, "Terms and placeholders", files[0], inputs)
 
 
 def main(argv):
@@ -37,8 +234,15 @@ def main(argv):
         if not problems:
             print("Language table is valid.")
         return 1 if problems else 0
-    print("error: unknown command %s" % argv[0], file=sys.stderr)
-    return 3
+    commands = {"terms": cmd_terms}
+    if argv[0] not in commands:
+        print("error: unknown command %s" % argv[0], file=sys.stderr)
+        return 3
+    try:
+        return commands[argv[0]](argv[1:])
+    except (loc_common.LocError, safe_write.RefusedWrite, OSError, ValueError) as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return 3
 
 
 if __name__ == "__main__":

@@ -31,3 +31,11 @@ Unity's free Localization package keeps the string tables and imports and export
 2. Keys come from the file, the object or class, the text and a short hash of the place, so a second scan gives the same keys. Ids stay empty for new rows; Unity gives them Ids on import.
 3. After the first import, scan again into a new file with the old one as `--existing`: rows whose place matches keep their key, Id and translations, a changed English text is marked for the translator, and rows the scan no longer finds are kept and marked, so nothing typed into the old file is lost.
 4. In Unity, the person imports the CSV with the CSV extension on the String Table Collection (Import, or Import (Merge) to update only the rows in the file). Include Shared Comments has to be on for the comments to survive. The column names must match each Locale's Field Name; pass the project's own names in `--locales` if they differ.
+
+## Glossary and consistency
+
+1. Before translation starts, make a glossary with the person: copy `templates/glossary.csv` from this skill's folder to `localisation/glossary.csv`. One row per game term: `keep` yes for names that never change (the studio, the hero), and the agreed translation per language for the rest, with a note on what the term means.
+2. When translations come back, check them:
+   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/loc_check.py terms localisation/strings.csv --glossary localisation/glossary.csv --report localisation/terms-report.md`
+   Red: a placeholder such as `{0}` or `%d` is missing or added, which breaks or shows the wrong value on screen. Amber: rich text tags or line breaks differ, a glossary term is not used, the same English is translated two ways, or a cell is the same as the English.
+3. Send the report to the translator; don't change translations yourself unless the person asks.
