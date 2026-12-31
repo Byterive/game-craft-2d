@@ -29,4 +29,10 @@ To check the images before upload, put them in one folder and run:
 `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/capsule_check.py store-art --store steam` (`itch` or `both`).
 It matches each file to a slot by a word in its name (header, small, main, vertical, screenshot, hero, logo, cover), then by size, and prints what a store will refuse (red), what to look at (amber) and the text rules it can't see, such as no text on the library hero. Use `--slot library_header=art.png` when a name doesn't say. It writes nothing.
 
+## Art brief and trailer plan
+
+- For the artist: copy `templates/capsule-art-brief.md` into the game's repository and fill the top three lines from the game brief. It lists every file, size and text rule, with the file names `capsule_check.py` matches.
+- For the trailer: copy `templates/trailer-shot-list.md` and fill one row per shot with the person. Lead with gameplay in the first seconds, as the template says.
+- Check the art that comes back with `capsule_check.py` before anything is uploaded.
+
 The person writes, uploads and submits the store page. Draft and check; don't submit.
