@@ -63,6 +63,18 @@ class ReadersTest(unittest.TestCase):
         self.assertEqual(items[1]["text"], "Crashed twice on the ice level.\nWindows 11, GTX 1060.")
         self.assertEqual(items[2]["text"], "Just a comment with no name on it, pasted from the page.")
 
+    def test_itch_first_line_that_is_part_of_the_comment(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "c.txt")
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write("Great game!\nLoved the music.\n\nThe boss - way too hard\nfor a first level\n\n"
+                         "kit_fox\nNice art\n\nAna B \u2014 3 days ago\nToo short\n")
+            items = fr.read(p, "itch")
+            self.assertEqual([i["author"] for i in items], ["unknown", "unknown", "kit_fox", "Ana B"])
+            self.assertEqual(items[0]["text"], "Great game!\nLoved the music.")
+            self.assertEqual(items[1]["text"], "The boss - way too hard\nfor a first level")
+
     def test_any_csv_with_a_map(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
