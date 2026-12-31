@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 101}
+  m_Layer: 5
+  m_Name: Canvas
+--- !u!224 &101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 100}
+  m_Children:
+  - {fileID: 201}
+  - {fileID: 301}
+  m_Father: {fileID: 0}
+--- !u!1 &200
+GameObject:
+  m_Name: PlayButton
+--- !u!224 &201
+RectTransform:
+  m_GameObject: {fileID: 200}
+  m_Father: {fileID: 101}
+--- !u!114 &202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_text: Play
+  m_isRightToLeft: 0
+  m_fontSize: 36
+--- !u!1 &300
+GameObject:
+  m_Name: QuitLabel
+--- !u!224 &301
+RectTransform:
+  m_GameObject: {fileID: 300}
+  m_Father: {fileID: 101}
+--- !u!114 &302
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_FontData:
+    m_FontSize: 14
+  m_Text: "Quit to the\n  title screen \u2192 now"
+--- !u!114 &303
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_text: 'It''s a long
+
+    way down, wrapped by Unity'
+--- !u!114 &304
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: 0d0b652f32a2cc243917e4028fa0aeb1, type: 3}
+  m_Options:
+    m_Options:
+    - m_Text: Easy
+      m_Image: {fileID: 0}
+    - m_Text: Hard
+      m_Image: {fileID: 0}
+  m_Value: 0
+--- !u!114 &305
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_text: 100
+--- !u!114 &306
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_text: 
+--- !u!114 &307
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: 0123456789abcdef0123456789abcdef, type: 3}
+  m_Text: Score label from a custom script
+--- !u!114 &308
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_text: "A long double-quoted line that Unity
+    wrapped onto a second line"
+--- !u!114 &309
+MonoBehaviour:
+  m_GameObject: {fileID: 300}
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_text: New Text
+--- !u!1001 &400
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  m_Modification:
+    m_TransformParent: {fileID: 101}
+    m_Modifications:
+    - target: {fileID: 1144, guid: 0aabbccddeeff00112233445566778899, type: 3}
+      propertyPath: m_text
+      value: Settings
+      objectReference: {fileID: 0}
+    - target: {fileID: 1145, guid: 0aabbccddeeff00112233445566778899, type: 3}
+      propertyPath: m_fontSize
+      value: 24
+      objectReference: {fileID: 0}
+--- !u!1 &500 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1, guid: 0aabbccddeeff00112233445566778899, type: 3}
