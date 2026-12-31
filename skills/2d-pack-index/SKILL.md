@@ -5,7 +5,7 @@ description: Use at the start of any 2D Unity game task to see which optional 2D
 
 # 2D pack index
 
-The seven core skills (`2d-code-hygiene`, `2d-game-feel`, `2d-ui-touch-mobile`, `2d-performance-android`, `2d-save-systems`, `2d-art-pipeline`, `2d-level-pacing-prototype`) and the asset skills (`2d-asset-licences`, `2d-asset-ledger`, `2d-store-disclosure`) are always available. The rest are modules in the `modules/` folder next to this file, loaded only when the game turns them on.
+The seven core skills (`2d-code-hygiene`, `2d-game-feel`, `2d-ui-touch-mobile`, `2d-performance-android`, `2d-save-systems`, `2d-art-pipeline`, `2d-level-pacing-prototype`), the asset skills (`2d-asset-licences`, `2d-asset-ledger`, `2d-store-disclosure`) and the store launch kit (`2d-store-launch`) are always available. The rest are modules in the `modules/` folder next to this file, loaded only when the game turns them on.
 
 1. Read `ProjectSettings/ProjectVersion.txt` (in the Unity project folder) and keep that version's APIs; do not migrate unless asked.
 2. Read `gamekit.json` at the repo root, key `modules` (a list of names; empty or missing means none). If the file is missing, suggest the modules that fit the task and ask before creating it.

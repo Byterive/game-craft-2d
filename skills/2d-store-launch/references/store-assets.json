@@ -1,0 +1,354 @@
+{
+  "about": "Image sizes and text limits for Steam and itch.io store pages. Each entry gives what its source page said on the checked date. basis says how firm it is: official is the store's own documentation, community is a forum post or third-party guide, so check the store's own form before you rely on it. Stores change these, so check before a launch.",
+  "bases": {
+    "official": "The store's own documentation.",
+    "community": "A forum post or third-party guide; the store publishes no figure. Check the store's form."
+  },
+  "matches": {
+    "exact": "width and height must be exactly these numbers",
+    "min": "at least this width and height, at the given aspect ratio",
+    "either": "exactly this width, or exactly this height, and no larger than either",
+    "recommended": "this size is suggested, the minimum is in min_width and min_height, and the aspect ratio should match",
+    "any": "no size rule; the store gives none"
+  },
+  "stores": {
+    "steam": {
+      "name": "Steam",
+      "assets": [
+        {
+          "id": "header",
+          "label": "Header capsule",
+          "group": "store",
+          "width": 920,
+          "height": 430,
+          "match": "exact",
+          "required": true,
+          "formats": [],
+          "alpha": "any",
+          "text": "Game title only; no quotes or other text.",
+          "hints": [
+            "header"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/standard",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "small",
+          "label": "Small capsule",
+          "group": "store",
+          "width": 462,
+          "height": 174,
+          "match": "exact",
+          "required": true,
+          "formats": [],
+          "alpha": "any",
+          "text": "The logo should nearly fill the capsule and stay readable at 120 by 45.",
+          "hints": [
+            "small"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/standard",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "main",
+          "label": "Main capsule",
+          "group": "store",
+          "width": 1232,
+          "height": 706,
+          "match": "exact",
+          "required": true,
+          "formats": [],
+          "alpha": "any",
+          "text": "Game title only; no quotes or other text.",
+          "hints": [
+            "main"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/standard",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "vertical",
+          "label": "Vertical capsule",
+          "group": "store",
+          "width": 748,
+          "height": 896,
+          "match": "exact",
+          "required": true,
+          "formats": [],
+          "alpha": "any",
+          "text": "Game title only; no quotes or other text.",
+          "hints": [
+            "vertical"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/standard",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "screenshot",
+          "label": "Screenshot",
+          "group": "store",
+          "width": 1920,
+          "height": 1080,
+          "match": "min",
+          "aspect": [
+            16,
+            9
+          ],
+          "required": true,
+          "count": 5,
+          "formats": [],
+          "alpha": "any",
+          "text": "Gameplay only: no concept art, awards, marketing copy or written descriptions.",
+          "hints": [
+            "screenshot",
+            "screen",
+            "shot"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/standard",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "page_background",
+          "label": "Page background",
+          "group": "store",
+          "width": 1438,
+          "height": 810,
+          "match": "exact",
+          "required": false,
+          "formats": [],
+          "alpha": "any",
+          "text": "Ambient art that does not compete with the page.",
+          "hints": [
+            "background",
+            "bg"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/standard",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "library_capsule",
+          "label": "Library capsule",
+          "group": "library",
+          "width": 600,
+          "height": 900,
+          "match": "exact",
+          "required": true,
+          "formats": [],
+          "alpha": "any",
+          "text": "Game title only; no quotes or other text.",
+          "hints": [
+            "library_capsule",
+            "library-capsule",
+            "librarycapsule"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/libraryassets",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "library_header",
+          "label": "Library header",
+          "group": "library",
+          "width": 920,
+          "height": 430,
+          "match": "exact",
+          "required": false,
+          "formats": [],
+          "alpha": "any",
+          "text": "Game title only. If it is missing, Steam uses the header capsule.",
+          "hints": [
+            "library_header",
+            "library-header",
+            "libraryheader"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/libraryassets",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "library_hero",
+          "label": "Library hero",
+          "group": "library",
+          "width": 3840,
+          "height": 1240,
+          "match": "exact",
+          "required": true,
+          "formats": [
+            "png"
+          ],
+          "alpha": "any",
+          "text": "No text at all. Keep faces and key art inside the centred 860 by 380 safe area.",
+          "hints": [
+            "hero"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/libraryassets",
+          "basis": "official",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "library_logo",
+          "label": "Library logo",
+          "group": "library",
+          "width": 1280,
+          "height": 720,
+          "match": "either",
+          "required": true,
+          "formats": [
+            "png"
+          ],
+          "alpha": "required",
+          "text": "Only the logotype and an optional logomark, on a transparent background.",
+          "hints": [
+            "logo"
+          ],
+          "source": "https://partner.steamgames.com/doc/store/assets/libraryassets",
+          "basis": "official",
+          "checked": "2026-12-31"
+        }
+      ],
+      "old_sizes": [
+        {
+          "width": 460,
+          "height": 215,
+          "was": "header"
+        },
+        {
+          "width": 231,
+          "height": 87,
+          "was": "small"
+        },
+        {
+          "width": 616,
+          "height": 353,
+          "was": "main"
+        },
+        {
+          "width": 374,
+          "height": 448,
+          "was": "vertical"
+        }
+      ],
+      "old_sizes_note": "Steam began taking larger capsules in August 2024 and no longer accepts the old sizes.",
+      "old_sizes_source": "https://partner.steamgames.com/doc/store/assets",
+      "text": [
+        {
+          "id": "short_description",
+          "label": "Short description",
+          "limit": 300,
+          "unit": "characters",
+          "plain": true,
+          "rule": "Plain text: line breaks and bullets don't show. No time-based text such as Now Available or Prepurchase now.",
+          "source": "https://partner.steamgames.com/doc/store/page/description",
+          "basis": "community",
+          "note": "Steam's page says only a few hundred characters; 300 is the save limit that developers report.",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "about",
+          "label": "About this game",
+          "limit": null,
+          "unit": "characters",
+          "plain": false,
+          "rule": "No links or implied web addresses, no fake Steam buttons, no ads for other products. Each image under 5 MB, all media under 15 MB.",
+          "source": "https://partner.steamgames.com/doc/store/page/description",
+          "basis": "official",
+          "note": "",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "tags",
+          "label": "Tags",
+          "min": 5,
+          "limit": 20,
+          "unit": "tags",
+          "plain": true,
+          "rule": "At least 5 before launch. Only the top 20 show and count; some filters use the first 15.",
+          "source": "https://partner.steamgames.com/doc/store/tags",
+          "basis": "official",
+          "note": "",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    "itch": {
+      "name": "itch.io",
+      "assets": [
+        {
+          "id": "cover",
+          "label": "Cover image",
+          "group": "store",
+          "width": 630,
+          "height": 500,
+          "min_width": 315,
+          "min_height": 250,
+          "match": "recommended",
+          "required": true,
+          "max_bytes": 3145728,
+          "formats": [
+            "png",
+            "jpg",
+            "gif"
+          ],
+          "alpha": "any",
+          "text": "The first thing people see on browse pages. A GIF works; avoid flashing effects.",
+          "hints": [
+            "cover"
+          ],
+          "source": "https://hedgiespresso.itch.io/itch-page-image-templates",
+          "basis": "community",
+          "checked": "2026-12-31"
+        },
+        {
+          "id": "itch_screenshot",
+          "label": "Screenshot",
+          "group": "store",
+          "width": null,
+          "height": null,
+          "match": "any",
+          "required": false,
+          "count": 3,
+          "max_bytes": 3145728,
+          "formats": [
+            "png",
+            "jpg",
+            "gif"
+          ],
+          "alpha": "any",
+          "text": "Recommended even for browser games. itch.io gives no size; the 3-screenshot count is a suggestion.",
+          "hints": [
+            "screenshot",
+            "screen",
+            "shot"
+          ],
+          "source": "https://itch.io/docs/creators/quality-guidelines",
+          "basis": "community",
+          "checked": "2026-12-31"
+        }
+      ],
+      "old_sizes": [],
+      "old_sizes_note": "",
+      "old_sizes_source": "",
+      "text": [
+        {
+          "id": "tags",
+          "label": "Tags",
+          "min": 1,
+          "limit": null,
+          "unit": "tags",
+          "plain": true,
+          "rule": "Prefer suggested tags over new ones and avoid synonyms. Pages with generative AI material must say so in the AI disclosure section, or may be delisted.",
+          "source": "https://itch.io/docs/creators/quality-guidelines",
+          "basis": "official",
+          "note": "itch.io states no tag count.",
+          "checked": "2026-12-31"
+        }
+      ]
+    }
+  }
+}
