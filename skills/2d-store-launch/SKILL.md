@@ -7,9 +7,26 @@ description: "Use when getting a game ready for a Steam or itch.io store page: c
 
 Steam and itch.io each want a set of images in fixed sizes and a page of text within limits. The sizes and limits this kit uses are in `references/store-assets.md` next to this file, each with its source page, the date it was checked and whether that page is the store's own (official) or a third-party guide (community).
 
-1. Read `references/store-assets.md` before you suggest a size or a limit, and say the checked date when it matters. For a community figure, say that the store publishes no number and the person should check the form.
-2. To print one store's list: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/store_table.py show steam` (or `itch`).
-3. To check the images before upload, put them in one folder and run:
-   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/capsule_check.py store-art --store steam` (`itch` or `both`).
-   It matches each file to a slot by a word in its name (header, small, main, vertical, screenshot, hero, logo, cover), then by size, and prints what a store will refuse (red), what to look at (amber) and the text rules it can't see, such as no text on the library hero. Use `--slot library_header=art.png` when a name doesn't say. It writes nothing.
-4. Stores change these. If the person says the form shows something else, believe the form.
+## Sizes and limits
+
+- Read `references/store-assets.md` before you suggest a size or a limit, and say the checked date when it matters. For a community figure, say that the store publishes no number and the person should check the form.
+- To print one store's list: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/store_table.py show steam` (or `itch`).
+- Stores change these. If the person says the form shows something else, believe the form.
+
+## Page copy
+
+1. Start from a one-page brief. Copy `templates/game-brief.md` from this skill's folder into the game's repository (for example `store/game-brief.md`) and fill it in with the person. Ask about gaps; don't invent features, numbers or comparisons.
+2. Draft the copy into `store/page-copy.md`, laid out like `templates/page-copy.md`: Short description, About this game, Features, Tags. Write from the brief only.
+   - Short description: one or two plain sentences with the hook. No dates or "now available".
+   - About: short paragraphs, the hook first. No links or web addresses; those go in the store editor's link fields.
+   - Tags: at least 5 for Steam, and put the five that describe the game best first, since Steam weighs the top ones most.
+3. Check it: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/store_text.py check store/page-copy.md --store steam` (`itch` or `both`). It prints the short description length against the limit, time-based text, links, long paragraphs and the tag count. It writes nothing. The 300-character limit is what developers report; Steam's page says only "a few hundred characters".
+4. Rewrite until it has no red lines, then read it with the person. The check says nothing about whether the copy is good.
+
+## Images
+
+To check the images before upload, put them in one folder and run:
+`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/capsule_check.py store-art --store steam` (`itch` or `both`).
+It matches each file to a slot by a word in its name (header, small, main, vertical, screenshot, hero, logo, cover), then by size, and prints what a store will refuse (red), what to look at (amber) and the text rules it can't see, such as no text on the library hero. Use `--slot library_header=art.png` when a name doesn't say. It writes nothing.
+
+The person writes, uploads and submits the store page. Draft and check; don't submit.
