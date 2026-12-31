@@ -1,10 +1,10 @@
-# Live tests for game-craft-2d 0.2.1
+# Live tests for game-craft-2d 0.3.0
 
 The unit tests use made-up files. These checks need your own machine, a real Unity project and your ComfyUI. Tick each one and note what you saw; anything that fails becomes a fix PR.
 
 ## Install
 
-- [ ] L1. Install the plugin in Claude Code from the kit page and run `/plugin`. All 11 skills load and the Errors tab is empty.
+- [ ] L1. Install the plugin in Claude Code from the kit page and run `/plugin`. All 14 skills load and the Errors tab is empty.
 - [ ] L2. Upload or add the plugin on claude.ai. It installs (no `bin/` folder) and the skills show.
 - [ ] L3. In the developer portal, run Validate on this version. Note every finding; compare with `python3 tests/directory_check.py`.
 
@@ -53,5 +53,15 @@ Use a copy of a real Unity project with the Localization package installed and o
 - [ ] L27. Switch to Arabic with right-to-left text turned on. Note whether the letters join; if not, note which shaping step fixed it. Check the `m_isRightToLeft` field name in a saved scene.
 - [ ] L28. Run `loc_check.py fonts` with the project's real fonts and TextMeshPro assets, then look for empty boxes in German and Arabic screens. Every letter the check called missing should show as a box, and no other.
 - [ ] L29. Confirm the scans left the project untouched: `git status` in the project shows no changes.
+
+## Playtest feedback sorter
+
+Use your own game's feedback. Keep the files on your machine; don't commit them.
+
+- [ ] L30. Save a page of your game's public Steam reviews from the store's review API, export your feedback channel with DiscordChatExporter (JSON), and paste ten itch.io comments into a text file. Run `playtest.py read` on each and check the counts match what you see.
+- [ ] L31. Import all three with your real builds file. Open `feedback.jsonl` and search for five real player names and one email you know is in there: none should appear. Note any name that was missed, such as one typed without an @.
+- [ ] L32. Run `batch`, ask Claude to label the batches, then `merge`. Note the agreement figure; spot-check ten labels yourself and note how many you would change.
+- [ ] L33. Run `report --tickets`. Compare the top three issues with what you already believed from reading the feedback, and file one ticket draft in your tracker to see what is missing.
+- [ ] L34. Import a second week of feedback with the first file as `--existing`, and check the old labels stayed and only new items went to `batch`.
 
 Note the date and Claude Code version for each run.

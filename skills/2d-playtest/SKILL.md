@@ -7,6 +7,8 @@ description: "Use when sorting playtest, demo or early access feedback: Steam re
 
 Feedback arrives in three places at once. This kit merges it into one list, masks who wrote it, and counts what players report, so a solo developer sees the top issues of each build.
 
+Order of work: save the files, read each one, import them into one masked list, label in batches, merge, report. Each step below names its command.
+
 ## Rules
 
 - The scripts never call the network. To read public Steam reviews, the person downloads them or Claude fetches them with its own web tool when the person asks; the scripts only read the saved file.
@@ -52,3 +54,9 @@ Feedback arrives in three places at once. This kit merges it into one list, mask
 2. The report has counts by label, the top issues ranked by how many different players raised them (with items, builds and short masked quotes), what players like, a table by build with Steam review ratings, the top issues build by build, and what needs another look.
 3. Tell the person the two or three things that matter: the top issues, whether the latest build made them better or worse, and anything still unlabelled or disputed. Give the numbers from the report, not from memory.
 4. `bug-tickets.md` holds one draft per bug issue: reports, players, builds, first and last date, platforms players named, and quotes, with brackets for steps, expected and actual. The person files them in their own tracker; don't post them anywhere.
+
+## Limits to say out loud
+
+- Masking matches patterns: names typed without an @, and details in screenshots or attachments, are not masked.
+- Counts depend on the labels. Give the agreement figure with any count, and say when items are unlabelled.
+- Steam reviews come from the saved file only, so the report covers what was saved, not every review.

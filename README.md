@@ -6,7 +6,7 @@ Made by [Byterive](https://byterive.com).
 
 NetSuite and integration studio. We connect business systems and share our tools.
 
-Version 0.2.1 · early · MIT · Works with Claude Code; the skills are written for claude.ai and Cowork too, but we have not tested them there; the scripts need a place where Claude can run Python
+Version 0.3.0 · early · MIT · Works with Claude Code; the skills are written for claude.ai and Cowork too, but we have not tested them there; the scripts need a place where Claude can run Python
 
 ## What it does
 
@@ -15,6 +15,8 @@ game-craft-2d gives Claude short checklists for common 2D game work in Unity, su
 It also gets the store page ready. It checks Steam and itch.io capsules, logos and screenshots against each store's sizes, checks the page copy against Steam's text rules, gives an artist brief and a trailer shot list, and writes a dated launch checklist that carries the AI disclosure from the asset ledger.
 
 For new languages, it finds hard-coded UI text in scenes, prefabs and C#, writes a Unity Localization CSV with keys that stay the same from scan to scan, and checks translations for broken placeholders, glossary terms, text that won't fit, right-to-left needs and letters your fonts can't draw. It reads the project and never edits it.
+
+After a playtest, it merges Steam reviews, Discord exports and itch.io comments into one list with player names masked, has Claude label each item as a bug, request, balance note, praise or other, and counts the top issues by build, with bug ticket drafts.
 
 It also keeps your assets clean to ship. Before Claude suggests an AI model for art, music or voice, it checks whether the model's code and weights allow your use. It logs where every asset came from in `asset-ledger.csv`, checks sprites and WAV files before import, and drafts the Steam and itch.io AI disclosure and a credits file from the ledger.
 
@@ -38,6 +40,7 @@ Ask in plain words:
 6. "Draft the Steam AI disclosure and credits from the asset ledger."
 7. "Check my Steam capsules and write the launch checklist for a 29 March release."
 8. "Find every hard-coded UI string and make a Localization CSV for German and Arabic."
+9. "Sort the Steam reviews and the Discord feedback from the 0.3.1 build."
 
 You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 
@@ -115,6 +118,7 @@ If the file is missing, Claude suggests modules and asks before creating it.
 - Timings and sizes are starting points. Test them on a real device.
 - The Google Play target API figure is dated 2026-11-04, and the 16 KB and 64-bit lines were checked 2026-12-09. Check the current rules before you release.
 - The localisation scans read text-saved scenes and match C# patterns, so text built other ways, text in ScriptableObjects and text in images can be missed. Length checks count characters, not pixels.
+- The playtest masks names and contact details by pattern; a name typed without an @ stays, so read quotes before sharing them. The counts are only as good as the labels, and the report says how often repeated items got the same label.
 - Tests use made-up files. The checks that need a real Unity project, ComfyUI and the store forms are in [docs/live-tests.md](docs/live-tests.md).
 - Privacy: see [PRIVACY.md](PRIVACY.md).
 
