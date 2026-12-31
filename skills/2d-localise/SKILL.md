@@ -7,6 +7,8 @@ description: "Use when adding languages to a Unity 2D game: finding hard-coded U
 
 Unity's free Localization package keeps the string tables and imports and exports them as CSV. This kit does the work around it: find the text, write the CSV, and catch problems before a translator or a player does.
 
+Order of work: find the text, write the string table, agree a glossary, check translations, check lengths and directions, check fonts. Each step below names its command. Translation itself is done by the person's translator or service; Claude may draft translations only when the person asks, and says they need a native speaker's review.
+
 ## Rules
 
 - The scripts read the Unity project and never edit it. Every file they write goes outside the project's `Assets`, `Packages`, `ProjectSettings`, `Library` and `UserSettings` folders, normally into a `localisation/` folder next to them, and they refuse to write anywhere else in the project.
@@ -56,3 +58,9 @@ Unity's free Localization package keeps the string tables and imports and export
 2. Each red line names the language, the missing letters and the rows that use them. A German `ß` or a Polish `ł` missing from a Latin font is common.
 3. It reads `.ttf`, `.otf` and `.ttc` files and TextMeshPro font assets saved as text. A static TextMeshPro asset only draws the letters baked into its atlas, so a missing letter there means regenerating the atlas with that character set. A dynamic asset adds letters from its source font, so check the source font file too.
 4. Suggest a font only after checking its licence allows shipping it in a game, as the `2d-asset-licences` skill says for any asset, and log it in the asset ledger.
+
+## Limits to say out loud
+
+- The scans read text YAML and match C# patterns. Text built at run time in other ways, text in ScriptableObjects and text inside images are not found.
+- Lengths are in characters, not pixels. Check the longest language on real screens.
+- The component guids, the `m_isRightToLeft` field and the CSV column names come from Unity's defaults; the live tests in `docs/live-tests.md` confirm them on a real project.

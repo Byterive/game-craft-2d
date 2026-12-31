@@ -41,4 +41,17 @@ The unit tests use made-up files. These checks need your own machine, a real Uni
 - [ ] L20. Run `launch_checklist.py --store both --release-date <your date>` and check each due date against the Steamworks release checklist and the Next Fest page for that edition.
 - [ ] L21. Paste the AI answer from the checklist into the Steam content survey preview and the itch.io AI disclosure section, and compare the wording with the forms.
 
+## Localisation kit
+
+Use a copy of a real Unity project with the Localization package installed and one String Table Collection.
+
+- [ ] L22. Run `loc_scan.py Assets` and compare with what the game shows: open three scenes and note any on-screen text it missed or text it listed that players never see. Confirm the TextMeshPro, UI Text and Dropdown guids by checking one of each in the list.
+- [ ] L23. Write `localisation/strings.csv --locales de,ar` and import it with the CSV extension (Import, then Import (Merge) after a change). Note whether Unity accepts the `English(en)` style column names, keeps Shared Comments with Include Shared Comments on, and gives new rows Ids.
+- [ ] L24. Export the table from Unity, scan again with that export as `--existing`, and import the result. Keys and Ids should not change, and translations should stay.
+- [ ] L25. Put one wrong placeholder and one glossary miss in the German column and run `loc_check.py terms`. Both show; nothing else does.
+- [ ] L26. Run `loc_check.py length` with real box sizes for the main menu. Switch the game to German and note which red or amber rows really overflow.
+- [ ] L27. Switch to Arabic with right-to-left text turned on. Note whether the letters join; if not, note which shaping step fixed it. Check the `m_isRightToLeft` field name in a saved scene.
+- [ ] L28. Run `loc_check.py fonts` with the project's real fonts and TextMeshPro assets, then look for empty boxes in German and Arabic screens. Every letter the check called missing should show as a box, and no other.
+- [ ] L29. Confirm the scans left the project untouched: `git status` in the project shows no changes.
+
 Note the date and Claude Code version for each run.

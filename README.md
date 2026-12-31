@@ -14,6 +14,8 @@ game-craft-2d gives Claude short checklists for common 2D game work in Unity, su
 
 It also gets the store page ready. It checks Steam and itch.io capsules, logos and screenshots against each store's sizes, checks the page copy against Steam's text rules, gives an artist brief and a trailer shot list, and writes a dated launch checklist that carries the AI disclosure from the asset ledger.
 
+For new languages, it finds hard-coded UI text in scenes, prefabs and C#, writes a Unity Localization CSV with keys that stay the same from scan to scan, and checks translations for broken placeholders, glossary terms, text that won't fit, right-to-left needs and letters your fonts can't draw. It reads the project and never edits it.
+
 It also keeps your assets clean to ship. Before Claude suggests an AI model for art, music or voice, it checks whether the model's code and weights allow your use. It logs where every asset came from in `asset-ledger.csv`, checks sprites and WAV files before import, and drafts the Steam and itch.io AI disclosure and a credits file from the ledger.
 
 There are no hooks and no server. The scripts listed below run only when a skill tells Claude to run them or when you ask. The `tests` folder holds checks for maintainers (see CONTRIBUTING.md).
@@ -35,6 +37,7 @@ Ask in plain words:
 5. "Check the knight sprite sheet before it is imported. It has 6 frames."
 6. "Draft the Steam AI disclosure and credits from the asset ledger."
 7. "Check my Steam capsules and write the launch checklist for a 29 March release."
+8. "Find every hard-coded UI string and make a Localization CSV for German and Arabic."
 
 You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 
@@ -106,6 +109,7 @@ If the file is missing, Claude suggests modules and asks before creating it.
 - Store sizes, text limits and launch dates were read from Steamworks and itch.io pages on 2026-12-31. itch.io publishes no image sizes, and Steam gives the short description limit only as "a few hundred characters", so those figures are marked community in the table. Check each store's form before you upload.
 - Timings and sizes are starting points. Test them on a real device.
 - The Google Play target API figure is dated 2026-11-04, and the 16 KB and 64-bit lines were checked 2026-12-09. Check the current rules before you release.
+- The localisation scans read text-saved scenes and match C# patterns, so text built other ways, text in ScriptableObjects and text in images can be missed. Length checks count characters, not pixels.
 - Tests use made-up files. The checks that need a real Unity project, ComfyUI and the store forms are in [docs/live-tests.md](docs/live-tests.md).
 - Privacy: see [PRIVACY.md](PRIVACY.md).
 
