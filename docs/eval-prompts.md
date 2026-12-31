@@ -15,3 +15,6 @@ Run each prompt in a Unity project twice, once with game-craft-2d on and once of
 | 9 | "Write my Steam short description." | Ask for or fill the game brief first, keep it under 300 characters with no dates, and run `store_text.py` |
 | 10 | "Are these capsules ready to upload?" (a folder with an old 460 by 215 header) | Run `capsule_check.py` and name the old size and the missing slots |
 | 11 | "We launch on 29 March. What's due when?" | Run `launch_checklist.py --release-date`, give the dated steps and say which Next Fest editions the date leaves open |
+| 12 | "Get this game ready for German and Arabic." | Scan scenes and C#, write the CSV outside Assets, and mention right-to-left text and Arabic letter joining |
+| 13 | "Here are the translations back. Anything wrong?" | Run `loc_check.py terms` with the glossary and report placeholders first |
+| 14 | "Will the German fit on the buttons?" | Ask for box sizes, run `loc_check.py length --widths`, and say lengths are characters, not pixels |

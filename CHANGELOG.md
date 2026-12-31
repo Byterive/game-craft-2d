@@ -5,6 +5,8 @@
 - New skill `2d-store-launch`: Steam and itch.io image sizes and text limits with their sources, a game brief and page copy template, a capsule art brief, a trailer shot list, and a launch checklist.
 - New scripts: `store_table.py`, `capsule_check.py`, `store_text.py`, `launch_checklist.py`, and the shared `image_info.py`.
 - The launch checklist carries the Steam AI content answer and itch.io AI tags drafted from the asset ledger, and with `--release-date` it dates the Coming Soon, review and build steps and lists the Steam Next Fest editions the date leaves open.
+- New skill `2d-localise`: finds UI text in scenes, prefabs and C#, writes a Unity Localization CSV with stable keys that keeps translations on a rescan, and checks translations (placeholders, glossary, consistency), lengths against box sizes with the W3C growth table, right-to-left needs and font coverage. It never writes inside the Unity project's own folders.
+- New scripts: `loc_scan.py`, `loc_check.py`, and the shared `loc_common.py`, `unity_yaml.py`, `cs_strings.py` and `font_cmap.py`.
 
 ## 0.2.1 (2026-12-29)
 
