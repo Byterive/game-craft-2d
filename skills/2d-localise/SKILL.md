@@ -47,3 +47,12 @@ Unity's free Localization package keeps the string tables and imports and export
    A translation longer than its box is red. An untranslated row whose English could grow past the box is amber, using the W3C growth table in `references/locales.md` (up to 3 times for 10 characters or fewer). Japanese, Korean and Chinese count two widths per character. Without a widths file it flags translations longer than even the expected growth and counts the short strings at risk.
 3. Fixes are the person's choice: a wider box, auto-size with a minimum, a shorter translation, or a line break. Don't shrink fonts below the touch and readability sizes in `2d-ui-touch-mobile`.
 4. For Arabic, Persian, Urdu and Hebrew the check adds a note: turn on right-to-left text on TextMeshPro components, mirror layouts that point a direction, and, for Arabic script, add a shaping step, because TextMeshPro does not join the letters by itself. Check these on a real screen.
+
+## Fonts that lack letters
+
+1. Ask which font each language uses, then run:
+   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/loc_check.py fonts localisation/strings.csv --font Assets/Fonts/Main.ttf --font ar=Assets/Fonts/NotoNaskhArabic.ttf`
+   A `--font` without a language covers all of them; `code=` covers one. Several fonts for one language count together, like fallback fonts.
+2. Each red line names the language, the missing letters and the rows that use them. A German `ß` or a Polish `ł` missing from a Latin font is common.
+3. It reads `.ttf`, `.otf` and `.ttc` files and TextMeshPro font assets saved as text. A static TextMeshPro asset only draws the letters baked into its atlas, so a missing letter there means regenerating the atlas with that character set. A dynamic asset adds letters from its source font, so check the source font file too.
+4. Suggest a font only after checking its licence allows shipping it in a game, as the `2d-asset-licences` skill says for any asset, and log it in the asset ledger.

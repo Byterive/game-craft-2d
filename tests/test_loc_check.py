@@ -149,3 +149,59 @@ class LengthTest(Base):
     def test_bad_widths_file(self):
         bad = self.widths([{"Key": "menu.play", "max": "wide"}])
         self.assertEqual(self.run_cli("length", self.table(self.rows(), header=self.HEAD), "--widths", bad)[0], 3)
+
+
+class FontTest(Base):
+    def setUp(self):
+        super().setUp()
+        import fontmaker
+        self.fm = fontmaker
+        self.fonts = os.path.join(self.tmp, "Assets", "Fonts")
+        os.makedirs(self.fonts)
+        latin = "".join(chr(c) for c in range(32, 127))
+        fontmaker.write(os.path.join(self.fonts, "Main.ttf"), latin + "\u00e4\u00f6")
+        fontmaker.write(os.path.join(self.fonts, "Arabic.ttf"), "\u0627\u0644\u0639\u0628", fmt=12)
+        fontmaker.write_tmp_asset(os.path.join(self.fonts, "Main SDF.asset"), latin, dynamic=True)
+
+    def rows(self):
+        return [{"Key": "menu.play", "English(en)": "Play {0}", "German(de)": "Spiel\u00df {0}", "Arabic(ar)": "\u0627\u0644\u0639\u0628"},
+                {"Key": "menu.quit", "English(en)": "<b>Quit</b>", "German(de)": "Beenden", "Arabic(ar)": "\u062e\u0631\u0648\u062c"}]
+
+    def table_ar(self):
+        return self.table(self.rows(), header=["Key", "Id", "English(en)", "German(de)", "Arabic(ar)"])
+
+    def test_missing_letters_per_language(self):
+        code, found = self.findings("fonts", self.table_ar(), "--font", os.path.join(self.fonts, "Main.ttf"),
+                                    "--font", "ar=" + os.path.join(self.fonts, "Arabic.ttf"))
+        self.assertEqual(code, 2)
+        by = {f["column"]: f for f in found}
+        self.assertEqual(by["English(en)"]["level"], "green")
+        self.assertIn("1 letter missing from Main.ttf: \u00df (latin small letter sharp s)", by["German(de)"]["text"])
+        self.assertEqual(by["German(de)"]["key"], "menu.play")
+        self.assertIn("missing from Arabic.ttf", by["Arabic(ar)"]["text"])
+        self.assertEqual(by["Arabic(ar)"]["key"], "menu.quit")
+
+    def test_tmp_asset_and_dynamic_note(self):
+        code, found = self.findings("fonts", self.table_ar(), "--font", os.path.join(self.fonts, "Main SDF.asset"))
+        texts = [f["text"] for f in found]
+        self.assertTrue(any("dynamic font asset" in t for t in texts), texts)
+        self.assertTrue(any("\u00e4" not in t and "\u00df" in t for t in texts))
+
+    def test_fallback_fonts_count_together(self):
+        code, found = self.findings("fonts", self.table_ar(), "--font", "ar=" + os.path.join(self.fonts, "Arabic.ttf"),
+                                    "--font", "ar=" + os.path.join(self.fonts, "Main.ttf"), "--font", os.path.join(self.fonts, "Main.ttf"))
+        by = {f["column"]: f for f in found}
+        self.assertIn("Arabic.ttf, Main.ttf", by["Arabic(ar)"]["text"])
+
+    def test_reads_ttc_and_refuses_other_files(self):
+        self.fm.write(os.path.join(self.fonts, "All.ttc"), "Play {0}Quit", collection=True)
+        code, found = self.findings("fonts", self.table([{"Key": "a", "English(en)": "Play"}], header=["Key", "English(en)"]),
+                                    "--font", os.path.join(self.fonts, "All.ttc"))
+        self.assertEqual(code, 0)
+        with open(os.path.join(self.fonts, "x.woff"), "wb") as fh:
+            fh.write(b"wOFF0000")
+        self.assertEqual(self.run_cli("fonts", self.csv, "--font", os.path.join(self.fonts, "x.woff"))[0], 3)
+        self.assertEqual(self.run_cli("fonts", self.csv)[0], 3)
+        before = os.listdir(self.fonts)
+        self.run_cli("fonts", self.csv, "--font", os.path.join(self.fonts, "Main.ttf"))
+        self.assertEqual(os.listdir(self.fonts), before)
