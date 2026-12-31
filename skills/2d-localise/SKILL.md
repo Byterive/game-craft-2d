@@ -39,3 +39,11 @@ Unity's free Localization package keeps the string tables and imports and export
    `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/loc_check.py terms localisation/strings.csv --glossary localisation/glossary.csv --report localisation/terms-report.md`
    Red: a placeholder such as `{0}` or `%d` is missing or added, which breaks or shows the wrong value on screen. Amber: rich text tags or line breaks differ, a glossary term is not used, the same English is translated two ways, or a cell is the same as the English.
 3. Send the report to the translator; don't change translations yourself unless the person asks.
+
+## Text that won't fit, and right-to-left languages
+
+1. Ask the person for box sizes of the tight spots (buttons, tabs, HUD labels) and write them to `localisation/widths.csv` with the columns `Key` and `max`, in characters.
+2. Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/loc_check.py length localisation/strings.csv --widths localisation/widths.csv`
+   A translation longer than its box is red. An untranslated row whose English could grow past the box is amber, using the W3C growth table in `references/locales.md` (up to 3 times for 10 characters or fewer). Japanese, Korean and Chinese count two widths per character. Without a widths file it flags translations longer than even the expected growth and counts the short strings at risk.
+3. Fixes are the person's choice: a wider box, auto-size with a minimum, a shorter translation, or a line break. Don't shrink fonts below the touch and readability sizes in `2d-ui-touch-mobile`.
+4. For Arabic, Persian, Urdu and Hebrew the check adds a note: turn on right-to-left text on TextMeshPro components, mirror layouts that point a direction, and, for Arabic script, add a shaping step, because TextMeshPro does not join the letters by itself. Check these on a real screen.
