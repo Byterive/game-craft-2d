@@ -226,8 +226,10 @@ def check(paths, stores=("steam",), slots=None, doc=None):
                 doc["stores"][s]["name"], a["label"].lower(), store_table.size_text(a))})
         elif a.get("count") and len(have) < need:
             slot_findings.append({"slot": a["id"], "level": level_missing if a["required"] else "amber",
-                                  "text": "%d %s %ss; %s asks for at least %d" % (
-                                      len(have), doc["stores"][s]["name"], a["label"].lower(), doc["stores"][s]["name"], need)})
+                                  "text": "%d %s %ss; %s at least %d" % (
+                                      len(have), doc["stores"][s]["name"], a["label"].lower(),
+                                      ("%s asks for" % doc["stores"][s]["name"]) if a["basis"] == "official" else "this kit suggests",
+                                      need)})
         elif not a.get("count") and len(have) > 1:
             slot_findings.append({"slot": a["id"], "level": "amber", "text": "%d files for the %s: %s; keep one" % (
                 len(have), a["label"].lower(), ", ".join(os.path.basename(x) for x in have))})
