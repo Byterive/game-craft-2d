@@ -97,3 +97,51 @@ class LocScanTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+HUD = os.path.join(HERE, "fixtures", "unity", "Hud.cs")
+
+
+class CodeScanTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        make_unity_project(self.tmp)
+        os.makedirs(os.path.join(self.tmp, "Assets", "Scripts", "Editor"))
+        shutil.copy(HUD, os.path.join(self.tmp, "Assets", "Scripts", "Hud.cs"))
+        with open(os.path.join(self.tmp, "Assets", "Scripts", "Editor", "Tool.cs"), "w") as fh:
+            fh.write('class Tool { void OnGUI() { GUILayout.Label("Bake lightmaps"); } }\n')
+        self.assets = os.path.join(self.tmp, "Assets")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_finds_on_screen_literals_only(self):
+        found, warnings = loc_scan.scan([self.assets])
+        texts = [f["text"] for f in found]
+        self.assertEqual(texts, ["Welcome back", "You win!", "Try again", "Score: ", "Press {0} to jump",
+                                 "Level {level} of {total}", "Lives: {0}", "Options", "Options menu",
+                                 'C:\\saves "quoted"', "Debug FPS"])
+        for gone in ("commented out", "block comment", "player_name", 'title.text = "not ui"', "Boom: ", "Bake lightmaps"):
+            self.assertNotIn(gone, texts)
+        self.assertIn("1 script in Editor or Tests folders", warnings[0])
+
+    def test_notes_and_locations(self):
+        found, _ = loc_scan.scan([self.assets])
+        by = {f["text"]: f for f in found}
+        self.assertIn("Smart String", by["Score: "]["notes"][0])
+        self.assertIn("string.Format", by["Press {0} to jump"]["notes"][0])
+        self.assertIn("interpolated", by["Level {level} of {total}"]["notes"][0])
+        self.assertEqual(by["Welcome back"]["location"], "Assets/Scripts/Hud.cs:Hud:Welcome back#1")
+        self.assertEqual(by["Welcome back"]["line"], 12)
+        self.assertEqual(by["Lives: {0}"]["component"], "SetText")
+
+    def test_include_editor(self):
+        found, warnings = loc_scan.scan([self.assets], include_editor=True)
+        self.assertIn("Bake lightmaps", [f["text"] for f in found])
+        self.assertEqual(warnings, [])
+
+    def test_unicode_and_raw_strings(self):
+        import cs_strings
+        src = 'class A { void B() { t.text = "Caf\\u00e9 \\x41"; u.text = """\nRaw "text"\n"""; } }'
+        texts = [h["text"] for h in cs_strings.find_ui_text(src)]
+        self.assertEqual(texts, ["Caf\u00e9 A", 'Raw "text"'])
