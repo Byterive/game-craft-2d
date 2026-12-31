@@ -136,3 +136,75 @@ class LaunchChecklistTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TimelineTest(unittest.TestCase):
+    def setUp(self):
+        self.tl = lc.load_timeline()
+
+    def test_table_is_valid_and_markdown_current(self):
+        self.assertEqual(lc.validate_timeline(self.tl), [])
+        path = os.path.join(HERE, "..", "skills", "2d-store-launch", "references", "launch-timeline.md")
+        with open(path, encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), lc.render_timeline(self.tl),
+                             "run: python3 scripts/launch_checklist.py timeline > skills/2d-store-launch/references/launch-timeline.md")
+
+    def test_validate_catches_problems(self):
+        import copy
+        bad = copy.deepcopy(self.tl)
+        bad["steps"][0]["anchor"] = "nowhere"
+        bad["steps"][1]["business_days_before"] = 3
+        bad["steps"][2]["source"] = "http://x"
+        bad["next_fest"]["editions"][0]["ends"] = "2026-01-01"
+        problems = "\n".join(lc.validate_timeline(bad))
+        for text in ("anchor nowhere", "not both", "https://", "out of order"):
+            self.assertIn(text, problems)
+
+    def test_business_days_skip_weekends(self):
+        import datetime
+        # Monday 2027-03-15 minus 7 business days is Thursday 2027-03-04
+        self.assertEqual(lc.minus_business_days(datetime.date(2027, 3, 15), 7), datetime.date(2027, 3, 4))
+
+    def test_due_dates_for_a_march_release(self):
+        import datetime
+        dates = {st["id"]: d for d, st in lc.due_dates(self.tl, datetime.date(2027, 3, 29), ("steam",))}
+        self.assertEqual(dates["coming_soon"], datetime.date(2027, 3, 15))
+        self.assertEqual(dates["store_review"], datetime.date(2027, 3, 4))
+        self.assertEqual(dates["build_review"], datetime.date(2027, 3, 19))
+        self.assertNotIn("itch_disclosure", dates)
+
+    def test_timeline_section_marks_passed_dates_and_next_fest(self):
+        import datetime
+        lines, n = lc.timeline_section(self.tl, datetime.date(2027, 3, 29), datetime.date(2027, 3, 10), ("steam",))
+        text = "\n".join(lines)
+        self.assertIn("By 2027-03-04: Submit the store page for review (this date has passed)", text)
+        self.assertGreaterEqual(n, 1)
+        self.assertIn("Steam Next Fest June 2027 ends 2027-06-21, after your release date", text)
+        lines, n = lc.timeline_section(self.tl, datetime.date(2027, 9, 1), datetime.date(2027, 1, 1), ("steam",))
+        text = "\n".join(lines)
+        self.assertIn("Optional: Steam Next Fest February 2027 runs 2027-02-22 to 2027-03-01. Register by 2027-01-10", text)
+        self.assertIn("Optional: Steam Next Fest June 2027", text)
+        self.assertEqual(n, 0)
+
+    def test_without_a_release_date_it_lists_the_steps(self):
+        lines, n = lc.timeline_section(self.tl, None, None, ("itch",))
+        text = "\n".join(lines)
+        self.assertIn("Pass `--release-date`", text)
+        self.assertIn("AI disclosure section", text)
+        self.assertNotIn("Coming Soon", text)
+
+    def test_cli_release_date(self):
+        tmp = tempfile.mkdtemp()
+        old = os.getcwd()
+        os.chdir(tmp)
+        try:
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                self.assertEqual(lc.main(["--release-date", "2027-03-29", "--today", "2027-01-02"]), 1)
+                self.assertEqual(lc.main(["--release-date", "soon", "--replace"]), 3)
+            with open(os.path.join("store", "launch-checklist.md"), encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("By 2027-03-15: Have the Coming Soon page live", text)
+            self.assertIn("on 2027-01-02", text)
+        finally:
+            os.chdir(old)
+            shutil.rmtree(tmp)

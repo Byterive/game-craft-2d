@@ -1,0 +1,103 @@
+{
+  "about": "Dated steps before a Steam or itch.io launch. Each step names its source page and the date it was checked. days_before counts calendar days before the release date; business_days_before counts Monday to Friday before the step it is anchored to. Steam changes these, so check the linked page before you plan around a date.",
+  "steps": [
+    {
+      "id": "store_review",
+      "store": "steam",
+      "text": "Submit the store page for review",
+      "anchor": "coming_soon",
+      "business_days_before": 7,
+      "why": "Steam asks for at least 7 business days before you want the page live; review usually takes 3 to 5 business days.",
+      "source": "https://partner.steamgames.com/doc/store/coming_soon",
+      "basis": "official",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "coming_soon",
+      "store": "steam",
+      "text": "Have the Coming Soon page live, so people can wishlist",
+      "anchor": "release",
+      "days_before": 14,
+      "why": "New products need a Coming Soon page up for at least two weeks before release. A page that is up longer has more time to gather wishlists.",
+      "source": "https://partner.steamgames.com/doc/store/coming_soon",
+      "basis": "official",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "build_review",
+      "store": "steam",
+      "text": "Submit the build for review",
+      "anchor": "release",
+      "days_before": 10,
+      "why": "The store page must be submitted before the build, and both must be approved before release. Steam gives no fixed build review time; 10 days is this kit's margin, not a Steam rule.",
+      "source": "https://partner.steamgames.com/doc/store/releasing",
+      "basis": "official",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "tags",
+      "store": "steam",
+      "text": "Apply at least 5 tags in the Tag Wizard",
+      "anchor": "release",
+      "days_before": 14,
+      "why": "Steam requires at least 5 tags before launch, and only the top 20 count.",
+      "source": "https://partner.steamgames.com/doc/store/tags",
+      "basis": "official",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "wishlist_email",
+      "store": "steam",
+      "text": "Release day: Steam emails everyone who wishlisted the game",
+      "anchor": "release",
+      "days_before": 0,
+      "why": "Wishlists turn into a launch-day email, which is why the Coming Soon page should be up early.",
+      "source": "https://partner.steamgames.com/doc/store/coming_soon",
+      "basis": "official",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "itch_disclosure",
+      "store": "itch",
+      "text": "Fill the AI disclosure section on the itch.io edit page, then publish",
+      "anchor": "release",
+      "days_before": 0,
+      "why": "itch.io asks every page with generative AI material to say so and may delist pages that don't. A page joins the Most Recent list when it is first published.",
+      "source": "https://itch.io/docs/creators/quality-guidelines",
+      "basis": "official",
+      "checked": "2026-12-31"
+    }
+  ],
+  "next_fest": {
+    "rules": [
+      "A title can take part in only one Next Fest.",
+      "The game must not release before that Next Fest ends.",
+      "The base game's store page must be published and public.",
+      "A public demo must be playable by the time the festival starts."
+    ],
+    "source": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest",
+    "checked": "2026-12-31",
+    "editions": [
+      {
+        "name": "Steam Next Fest February 2027",
+        "register_by": "2027-01-10",
+        "press_preview_demo_by": "2027-01-25",
+        "final_by": "2027-02-08",
+        "starts": "2027-02-22",
+        "ends": "2027-03-01",
+        "source": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027",
+        "checked": "2026-12-31"
+      },
+      {
+        "name": "Steam Next Fest June 2027",
+        "register_by": "2027-04-25",
+        "press_preview_demo_by": "2027-05-10",
+        "final_by": "2027-05-24",
+        "starts": "2027-06-14",
+        "ends": "2027-06-21",
+        "source": "https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027",
+        "checked": "2026-12-31"
+      }
+    ]
+  }
+}

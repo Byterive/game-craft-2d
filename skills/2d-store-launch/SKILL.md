@@ -5,7 +5,7 @@ description: "Use when getting a game ready for a Steam or itch.io store page: c
 
 # Store launch kit
 
-Steam and itch.io each want a set of images in fixed sizes and a page of text within limits. The sizes and limits this kit uses are in `references/store-assets.md` next to this file, each with its source page, the date it was checked and whether that page is the store's own (official) or a third-party guide (community).
+Steam and itch.io each want a set of images in fixed sizes and a page of text within limits. The sizes and limits this kit uses are in `references/store-assets.md` next to this file, and the dated launch steps are in `references/launch-timeline.md`, each with its source page, the date it was checked and whether that page is the store's own (official) or a third-party guide (community).
 
 ## Sizes and limits
 
@@ -40,6 +40,7 @@ It matches each file to a slot by a word in its name (header, small, main, verti
 1. Run the ledger check from the `2d-store-disclosure` skill first and settle what it finds.
 2. Write the checklist: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/launch_checklist.py --store steam --title "<game name>"` (`--art`, `--copy`, `--ledger` and `--out` if the files are not at `store-art`, `store/page-copy.md`, `asset-ledger.csv` and `store/launch-checklist.md`).
 3. It runs the image check and the copy check and ticks what passed, and it embeds the Steam AI content answer and the itch.io AI tags that `disclosure.py` drafts from the ledger, so the store form and the credits say the same thing. It never touches its inputs and won't replace an existing checklist without `--replace`. Exit code 1 means a check found something open.
-4. Go through the open items with the person. The bracketed gaps in the AI answer are theirs to fill, as the `2d-store-disclosure` skill says.
+4. Ask for the planned release date and add `--release-date YYYY-MM-DD`. The checklist then gives the day each step is due (store page review, Coming Soon page, build review, tags) and which Steam Next Fest editions that date leaves open, from `references/launch-timeline.md`. A date that has already passed is marked. The Next Fest rules matter: one festival per title, and the game must not release before it ends.
+5. Go through the open items with the person. The bracketed gaps in the AI answer are theirs to fill, as the `2d-store-disclosure` skill says.
 
 The person writes, uploads and submits the store page. Draft and check; don't submit.

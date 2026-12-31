@@ -68,7 +68,7 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/capsule_check.py` | the store images and folders you name, and the store size table | nothing; prints the slot each image fills, size, format and transparency findings, and empty slots |
 | `scripts/image_info.py` | the header of the images the store scripts name; shared code | nothing |
 | `scripts/store_text.py` | the page copy file you name, and the store size table | nothing; prints short description length, time-based text, links and tag count |
-| `scripts/launch_checklist.py` | the store art folder, page copy file and ledger you name, and the store and licence tables | `store/launch-checklist.md` (or the `--out` file); it won't replace it without `--replace` |
+| `scripts/launch_checklist.py` | the store art folder, page copy file and ledger you name, and the store, launch timeline and licence tables | `store/launch-checklist.md` (or the `--out` file); it won't replace it without `--replace` |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
 | `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link or through a linked folder that leads out of the folder it runs in |
 
