@@ -72,3 +72,17 @@ class StoreTableTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArtBriefTest(unittest.TestCase):
+    def test_art_brief_lists_every_size_in_the_table(self):
+        doc = store_table.load()
+        path = os.path.join(HERE, "..", "skills", "2d-store-launch", "templates", "capsule-art-brief.md")
+        with open(path, encoding="utf-8") as fh:
+            brief = fh.read()
+        for store in doc["stores"].values():
+            for a in store["assets"]:
+                if a["match"] == "any" or "screenshot" in a["id"]:
+                    continue
+                size = "%d x %d" % (a["width"], a["height"]) if a["match"] != "either" else "%d wide or %d tall" % (a["width"], a["height"])
+                self.assertIn(size, brief, a["id"])
