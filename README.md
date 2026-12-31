@@ -83,6 +83,8 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/cs_strings.py` | the C# files `loc_scan.py` names; shared code | nothing |
 | `scripts/unity_yaml.py` | the scene and prefab files `loc_scan.py` names; shared code | nothing |
 | `scripts/font_cmap.py` | the fonts and TextMeshPro font assets `loc_check.py fonts` names; shared code | nothing |
+| `scripts/playtest.py` | the feedback files you name | nothing for `read`; prints the count and first items |
+| `scripts/feedback_read.py` | the Steam, Discord, itch.io and CSV files `playtest.py` names; shared code | nothing |
 | `scripts/playtest_common.py` | the feedback files the playtest scripts name; shared code | the files those scripts write, in the folder you name |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
 | `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link or through a linked folder that leads out of the folder it runs in |
