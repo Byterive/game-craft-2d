@@ -32,4 +32,13 @@ The unit tests use made-up files. These checks need your own machine, a real Uni
 - [ ] L14. Run `disclosure.py` on the ledger. Paste the Steam draft into the content survey preview and compare it with the form's current wording.
 - [ ] L15. Open the itch.io page form and compare its AI options with the itch draft.
 
+## Store launch kit
+
+- [ ] L16. Ask: "Get my Steam page ready." Claude starts from the game brief template, asks about gaps instead of guessing, and drafts `store/page-copy.md`.
+- [ ] L17. Run `store_text.py check store/page-copy.md --store both` and paste the short description into a draft Steamworks page. Note whether Steam's own counter agrees with the script, and the real limit if the save fails.
+- [ ] L18. Export your real capsules, hero, logo and screenshots into one folder and run `capsule_check.py <folder> --store both`. Upload them to a draft Steamworks page and note any file Steam refused that the check passed, or the other way round.
+- [ ] L19. Open a draft itch.io page and note the cover image size the dashboard asks for. If it is not 630 by 500 (minimum 315 by 250), update `store-assets.json`.
+- [ ] L20. Run `launch_checklist.py --store both --release-date <your date>` and check each due date against the Steamworks release checklist and the Next Fest page for that edition.
+- [ ] L21. Paste the AI answer from the checklist into the Steam content survey preview and the itch.io AI disclosure section, and compare the wording with the forms.
+
 Note the date and Claude Code version for each run.
