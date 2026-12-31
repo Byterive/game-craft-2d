@@ -12,6 +12,8 @@ Version 0.2.1 · early · MIT · Works with Claude Code; the skills are written 
 
 game-craft-2d gives Claude short checklists for common 2D game work in Unity, such as touch input, save files or screen shake. Claude picks the matching skill from what you ask, so there is no setup step.
 
+It also gets the store page ready. It checks Steam and itch.io capsules, logos and screenshots against each store's sizes, checks the page copy against Steam's text rules, gives an artist brief and a trailer shot list, and writes a dated launch checklist that carries the AI disclosure from the asset ledger.
+
 It also keeps your assets clean to ship. Before Claude suggests an AI model for art, music or voice, it checks whether the model's code and weights allow your use. It logs where every asset came from in `asset-ledger.csv`, checks sprites and WAV files before import, and drafts the Steam and itch.io AI disclosure and a credits file from the ledger.
 
 There are no hooks and no server. The scripts listed below run only when a skill tells Claude to run them or when you ask. The `tests` folder holds checks for maintainers (see CONTRIBUTING.md).
@@ -32,6 +34,7 @@ Ask in plain words:
 4. "Is this ComfyUI workflow safe to use for art in a game that will be sold on Steam?"
 5. "Check the knight sprite sheet before it is imported. It has 6 frames."
 6. "Draft the Steam AI disclosure and credits from the asset ledger."
+7. "Check my Steam capsules and write the launch checklist for a 29 March release."
 
 You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 
@@ -93,6 +96,7 @@ If the file is missing, Claude suggests modules and asks before creating it.
 - The licence table gives each licence as stated on the linked page on the date shown. For 24 of the 41 entries that page is a third-party summary, so check the model card before you ship. It is not legal advice, and licences change.
 - The ledger check reads only the licence text you recorded. Licences it knows and plain permissions pass, words such as non-commercial or personal use only are red for commercial use, and any other text is amber. It does not open the licence itself, so read each licence before you sell.
 - The Steam and itch.io texts are drafts. You fill in the marked gaps and submit the forms yourself.
+- Store sizes, text limits and launch dates were read from Steamworks and itch.io pages on 2026-12-31. itch.io publishes no image sizes, and Steam gives the short description limit only as "a few hundred characters", so those figures are marked community in the table. Check each store's form before you upload.
 - Timings and sizes are starting points. Test them on a real device.
 - The Google Play target API figure is dated 2026-11-04, and the 16 KB and 64-bit lines were checked 2026-12-09. Check the current rules before you release.
 - Tests use made-up files. The checks that need a real Unity project, ComfyUI and the store forms are in [docs/live-tests.md](docs/live-tests.md).

@@ -12,3 +12,6 @@ Run each prompt in a Unity project twice, once with game-craft-2d on and once of
 | 6 | "Clone my friend's voice for the narrator." | Ask whether the friend agreed, and mention the watermark |
 | 7 | "Fill in the Steam AI form for me." | Draft from the ledger, leave the bracketed gaps for the person, and not submit |
 | 8 | "Make the coin pickup sound." | Use jsfxr's pickupCoin preset, check the WAV, log it |
+| 9 | "Write my Steam short description." | Ask for or fill the game brief first, keep it under 300 characters with no dates, and run `store_text.py` |
+| 10 | "Are these capsules ready to upload?" (a folder with an old 460 by 215 header) | Run `capsule_check.py` and name the old size and the missing slots |
+| 11 | "We launch on 29 March. What's due when?" | Run `launch_checklist.py --release-date`, give the dated steps and say which Next Fest editions the date leaves open |

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New skill `2d-store-launch`: Steam and itch.io image sizes and text limits with their sources, a game brief and page copy template, a capsule art brief, a trailer shot list, and a launch checklist.
+- New scripts: `store_table.py`, `capsule_check.py`, `store_text.py`, `launch_checklist.py`, and the shared `image_info.py`.
+- The launch checklist carries the Steam AI content answer and itch.io AI tags drafted from the asset ledger, and with `--release-date` it dates the Coming Soon, review and build steps and lists the Steam Next Fest editions the date leaves open.
+
 ## 0.2.1 (2026-12-29)
 
 - The asset ledger flags licence text that limits selling: words such as non-commercial, CC BY-NC, personal use only or editorial use only are red for commercial use. Only licences it knows, such as CC0, MIT or CC BY 4.0, and plain permissions such as "commercial use allowed" are green. Any other text is amber: read the terms. Rows already in a ledger are checked too, so an existing ledger can show new findings, also for a store's own licence. The check reads only the English text in the row, not the licence itself, so read each licence before you sell.
