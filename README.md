@@ -57,6 +57,7 @@ You can also call a skill by name, for example `/game-craft-2d:2d-game-feel`.
 | `2d-store-disclosure` | drafts the Steam and itch.io AI disclosure and a credits file from the ledger |
 | `2d-store-launch` | Steam and itch.io image sizes and text limits with their sources, page copy from a one-page brief with a text check, a check of capsules, logos and screenshots before upload, and a launch checklist with the AI disclosure from the ledger |
 | `2d-localise` | finds hard-coded UI text in scenes, prefabs and C# and writes it as a Unity Localization CSV with stable keys, and checks translations for broken placeholders, glossary terms, text that won't fit, right-to-left needs and letters the fonts can't draw; the project's own files are never edited |
+| `2d-playtest` | merges playtest feedback into one masked list for Claude to label, with fixed labels and rules |
 | `2d-pack-index` | loads the optional modules your game turned on |
 
 ## Scripts
@@ -82,6 +83,7 @@ Claude runs these only when a skill tells it to, or when you ask. They use the P
 | `scripts/cs_strings.py` | the C# files `loc_scan.py` names; shared code | nothing |
 | `scripts/unity_yaml.py` | the scene and prefab files `loc_scan.py` names; shared code | nothing |
 | `scripts/font_cmap.py` | the fonts and TextMeshPro font assets `loc_check.py fonts` names; shared code | nothing |
+| `scripts/playtest_common.py` | the feedback files the playtest scripts name; shared code | the files those scripts write, in the folder you name |
 | `scripts/png_read.py` | the PNG files the scripts above name; shared code | nothing |
 | `scripts/safe_write.py` | nothing; shared code the other scripts use | the files those scripts write, atomically, and never to a file that is itself a link or through a linked folder that leads out of the folder it runs in |
 
