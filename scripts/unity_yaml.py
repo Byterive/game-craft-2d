@@ -256,14 +256,18 @@ class Scene:
                 go = ref(value(d, "m_GameObject"))[0]
                 obj = self.path(go) if go else ""
                 in_options = False
+                option = 0
                 for n, indent, key, rest, dash, i in fields(d):
                     if indent == 2:
                         in_options = key == "m_Options"
                     if key in ("m_text", "m_Text") and (indent == 2 or in_options):
                         text, _ = scalar(d.lines, i, rest, indent)
+                        nested = indent > 2
+                        field = "m_Options[%d].%s" % (option, key) if nested else key
+                        option += 1 if nested else 0
                         yield {"line": n, "file_id": d.file_id, "object": obj,
-                               "component": ("%s option" % (component or "Dropdown")) if indent > 2 else (component or "unknown component"),
-                               "field": key, "text": text, "known": component is not None}
+                               "component": ("%s option" % (component or "Dropdown")) if nested else (component or "unknown component"),
+                               "field": field, "text": text, "known": component is not None or nested}
             elif d.class_id == 1001:
                 target, path = None, None
                 for n, indent, key, rest, dash, i in fields(d):

@@ -22,3 +22,12 @@ Unity's free Localization package keeps the string tables and imports and export
 3. The same scan reads C# scripts. It keeps string literals that go on screen: assigned to `.text`, passed first to `SetText`, given to `GUI`/`GUILayout` calls or to UI Toolkit constructors such as `new Label("...")`. It skips comments, log calls, exceptions and other method arguments, which are usually keys or paths, and scripts in `Editor` and `Tests` folders unless you pass `--include-editor`. It matches patterns, so text built other ways can be missed; say so when you report.
 4. Notes on code text matter for translators. Text joined with `+`, `string.Format` or `$"..."` needs to become one Smart String with arguments, so a translator sees the whole sentence and can move the number.
 5. A note "Unity's default text" usually means code sets the real text; a note about an unknown component means a custom script holds the text, so check that players see it.
+
+## Write the string table
+
+1. Write the CSV next to the project, never inside it:
+   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/loc_scan.py Assets --csv localisation/strings.csv --locales de,fr,ar`
+   It has the columns the Localization package reads: Key, Id, one column per language and Shared Comments, which holds where each text was found and the notes for translators.
+2. Keys come from the file, the object or class, the text and a short hash of the place, so a second scan gives the same keys. Ids stay empty for new rows; Unity gives them Ids on import.
+3. After the first import, scan again into a new file with the old one as `--existing`: rows whose place matches keep their key, Id and translations, a changed English text is marked for the translator, and rows the scan no longer finds are kept and marked, so nothing typed into the old file is lost.
+4. In Unity, the person imports the CSV with the CSV extension on the String Table Collection (Import, or Import (Merge) to update only the rows in the file). Include Shared Comments has to be on for the comments to survive. The column names must match each Locale's Field Name; pass the project's own names in `--locales` if they differ.
